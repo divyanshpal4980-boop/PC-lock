@@ -6,111 +6,306 @@
   <title>PC Remote Access</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0f172a">
+  <!-- Google Fonts: Cursive (Dancing Script) + Smooth Modern (Poppins) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      background: #0f172a; color: white; min-height: 100vh;
-      display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 12px;
+      /* Apni photo lagane ke liye niche url('...') mein 'bg.jpg' ya koi bhi image link dalein */
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.65), rgba(2, 6, 23, 0.8)),
+                  url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1080&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
     }
+
+    @keyframes smoothFadeIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
     .card {
-      background: #1e293b; padding: 20px; border-radius: 24px; width: 100%; max-width: 440px;
-      text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      background: rgba(30, 41, 59, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 24px 20px;
+      border-radius: 28px;
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55);
+      animation: smoothFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.3s ease;
     }
-    h1 { font-size: 20px; margin-bottom: 6px; color: #f8fafc; }
-    p.sub { font-size: 13px; color: #94a3b8; margin-bottom: 14px; min-height: 18px; line-height: 1.4; }
+
+    /* Cursive Font for Headings & Signature */
+    .cursive {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #f8fafc;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    p.sub {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+      min-height: 18px;
+      line-height: 1.4;
+      transition: color 0.3s ease;
+    }
+
     button {
-      width: 100%; padding: 13px; border: none; border-radius: 14px; font-size: 14px;
-      font-weight: bold; cursor: pointer; margin-bottom: 10px; transition: transform 0.1s;
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease;
     }
-    button:active { transform: scale(0.97); }
-    .row { display: flex; gap: 8px; }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .row { display: flex; gap: 10px; }
     .row button { width: 50%; }
-    .btn-lock { background: #ef4444; color: white; }
-    .btn-unlock { background: #22c55e; color: white; }
-    .btn-live { background: #3b82f6; color: white; }
-    .btn-live.active { background: #ec4899; }
+
+    .btn-lock {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: white;
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.3);
+    }
+    .btn-unlock {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: white;
+      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.3);
+    }
+    .btn-live {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.3);
+    }
+    .btn-live.active {
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.35);
+    }
+
     .btn-tool {
-      background: #334155; color: #f8fafc; padding: 9px 6px; font-size: 12px;
-      margin-bottom: 0; border-radius: 10px;
+      background: rgba(51, 65, 85, 0.8);
+      color: #f8fafc;
+      padding: 9px 6px;
+      font-size: 12px;
+      margin-bottom: 0;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .btn-tool.selected { background: #0ea5e9; color: #0f172a; }
+    .btn-tool.selected {
+      background: #38bdf8;
+      color: #0f172a;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
+    }
+
     .link-btn {
-      background: none; border: none; color: #38bdf8; font-size: 13px;
-      font-weight: normal; padding: 6px; margin-bottom: 0; text-decoration: underline;
+      background: none;
+      border: none;
+      color: #38bdf8;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px;
+      margin-bottom: 0;
+      text-decoration: underline;
     }
+
     input.pin-input {
-      width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #334155;
-      background: #0f172a; color: white; margin-bottom: 14px; text-align: center;
-      font-size: 18px; letter-spacing: 4px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.65);
+      color: white;
+      margin-bottom: 14px;
+      text-align: center;
+      font-size: 18px;
+      letter-spacing: 5px;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    input.pin-input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
     }
 
     /* Live Screen & Touch Container */
     #videoBox {
-      display: none; margin-top: 10px; background: #020617; padding: 8px;
-      border-radius: 14px; border: 1px solid #334155;
+      display: none;
+      margin-top: 10px;
+      background: rgba(2, 6, 23, 0.78);
+      padding: 8px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      animation: smoothFadeIn 0.35s ease;
     }
     #touchWrapper {
-      position: relative; width: 100%; background: #000; border-radius: 10px;
-      overflow: hidden; touch-action: manipulation;
+      position: relative;
+      width: 100%;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      touch-action: manipulation;
     }
     #liveStreamImg {
-      width: 100%; display: block; user-select: none; -webkit-user-drag: none;
+      width: 100%;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
     }
     #tapDot {
-      position: absolute; width: 18px; height: 18px; border-radius: 50%;
-      background: rgba(56, 189, 248, 0.7); border: 2px solid white;
-      transform: translate(-50%, -50%); pointer-events: none; display: none;
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.75);
+      border: 2px solid white;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      display: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
     /* Control Bar Below Screen */
     .control-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
     }
     .type-bar {
-      display: flex; gap: 6px; margin-top: 8px;
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
     }
     .type-bar input {
-      flex: 1; padding: 9px 10px; border-radius: 10px; border: 1px solid #334155;
-      background: #0f172a; color: white; font-size: 14px;
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(15, 23, 42, 0.8);
+      color: white;
+      font-size: 13px;
+      outline: none;
     }
     .type-bar button {
-      width: auto; padding: 9px 14px; margin-bottom: 0; border-radius: 10px; background: #22c55e;
+      width: auto;
+      padding: 9px 16px;
+      margin-bottom: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
     }
 
     /* True Landscape Full Screen Mode */
     #videoBox.fullscreen-mode {
-      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-      margin: 0; padding: 0; border-radius: 0; border: none; z-index: 9999;
-      background: #000; display: flex; align-items: center; justify-content: center;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      margin: 0; padding: 0;
+      border-radius: 0; border: none;
+      z-index: 9999;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     #videoBox.fullscreen-mode #touchWrapper {
-      width: 100vw; height: 100vh; border-radius: 0;
-      display: flex; align-items: center; justify-content: center;
+      width: 100vw; height: 100vh;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     #videoBox.fullscreen-mode #liveStreamImg {
-      width: 100vw; height: 100vh; object-fit: contain;
+      width: 100vw; height: 100vh;
+      object-fit: contain;
     }
 
     /* Floating Compact Controls in Landscape Full Screen */
     #videoBox.fullscreen-mode .controls-dock {
-      position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%);
-      width: 94vw; max-width: 680px; background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(6px); padding: 6px 10px; border-radius: 14px;
-      border: 1px solid rgba(148, 163, 184, 0.3); z-index: 10000;
-      transition: opacity 0.25s;
+      position: fixed;
+      bottom: 8px; left: 50%;
+      transform: translateX(-50%);
+      width: 94vw; max-width: 680px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      padding: 6px 10px;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      z-index: 10000;
+      transition: opacity 0.25s ease;
     }
     #videoBox.fullscreen-mode .controls-dock.hidden-dock {
-      opacity: 0; pointer-events: none;
+      opacity: 0;
+      pointer-events: none;
     }
     #toggleDockBtn {
-      display: none; position: fixed; top: 10px; right: 10px; width: auto;
-      padding: 8px 12px; font-size: 12px; border-radius: 10px;
-      background: rgba(15, 23, 42, 0.8); color: #38bdf8; border: 1px solid #475569;
-      z-index: 10001; margin: 0;
+      display: none;
+      position: fixed;
+      top: 10px; right: 10px;
+      width: auto;
+      padding: 8px 12px;
+      font-size: 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #38bdf8;
+      border: 1px solid #475569;
+      z-index: 10001;
+      margin: 0;
     }
     #videoBox.fullscreen-mode #toggleDockBtn {
       display: block;
+    }
+
+    /* Cursive Developer Watermark */
+    .watermark {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13px;
+      color: rgba(226, 232, 240, 0.75);
+      user-select: none;
+    }
+    .watermark span {
+      font-family: 'Dancing Script', cursive;
+      font-size: 21px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-left: 4px;
+      letter-spacing: 0.5px;
     }
   </style>
 </head>
@@ -123,6 +318,7 @@
     <input type="password" class="pin-input" id="pinInput" maxlength="4" placeholder="••••" inputmode="numeric">
     <button class="btn-unlock" onclick="checkPin()">Open Remote</button>
     <button class="link-btn" onclick="sendEmailOTP()">Forgot PIN?</button>
+    <div class="watermark">Developed by <span>Divyansh Pal</span></div>
   </div>
 
   <!-- 2. OTP & New PIN Reset Screen -->
@@ -133,6 +329,7 @@
     <input type="password" class="pin-input" id="newPinInput" maxlength="4" placeholder="Naya 4-Digit PIN" inputmode="numeric">
     <button class="btn-live" onclick="verifyAndSavePin()">Save New PIN</button>
     <button class="link-btn" onclick="showScreen('pinScreen')">Back to Login</button>
+    <div class="watermark">Developed by <span>Divyansh Pal</span></div>
   </div>
 
   <!-- 3. Main Remote Control + Landscape Full Screen Access -->
@@ -179,6 +376,7 @@
     </div>
 
     <button class="link-btn" style="margin-top: 10px;" onclick="sendEmailOTP()">Change / Reset PIN</button>
+    <div class="watermark">Developed by <span>Divyansh Pal</span></div>
   </div>
 
   <script>
@@ -210,7 +408,8 @@
       document.getElementById("pinScreen").style.display = "none";
       document.getElementById("resetScreen").style.display = "none";
       document.getElementById("remoteScreen").style.display = "none";
-      document.getElementById(screenId).style.display = "block";
+      const target = document.getElementById(screenId);
+      target.style.display = "block";
     }
 
     function checkPin() {
@@ -359,7 +558,6 @@
       document.getElementById("modeRight").classList.toggle("selected", mode === "right_click");
     }
 
-    // Exact Rendered Image Area Par Touch Coordinates Nikalna (Object-Fit Contain Safe)
     function handleScreenTap(event) {
       if (!activeStreamBaseUrl) return;
       const img = document.getElementById("liveStreamImg");
@@ -389,7 +587,6 @@
       const normX = tapX / renderW;
       const normY = tapY / renderH;
 
-      // Visual tap feedback dot
       const wrapperRect = document.getElementById("touchWrapper").getBoundingClientRect();
       const dot = document.getElementById("tapDot");
       dot.style.left = (event.clientX - wrapperRect.left) + "px";
@@ -458,7 +655,6 @@
       }
     }
 
-    // Agar user phone ke system back gesture se fullscreen band kare toh UI sync rakhein
     document.addEventListener("fullscreenchange", () => {
       if (!document.fullscreenElement && isFullScreen) {
         isFullScreen = false;
