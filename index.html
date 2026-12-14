@@ -6,7 +6,7 @@
   <title>PC Remote Access</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0f172a">
-  <!-- Google Fonts: Cursive (Dancing Script) + Smooth Modern (Poppins) -->
+  <!-- Google Fonts: Cursive (Dancing Script) + Clean UI (Poppins) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
@@ -21,10 +21,11 @@
     }
 
     body {
-      /* Apni photo lagane ke liye niche url('...') mein 'bg.jpg' ya koi bhi image link dalein */
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.65), rgba(2, 6, 23, 0.8)),
-                  url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1080&q=80') no-repeat center center fixed;
+      /* GitHub repo mein 'bg.jpg' upload karein (ya yahan file ka naam badlein) */
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.45), rgba(2, 6, 23, 0.65)),
+                  url('bg.jpg') no-repeat center center fixed;
       background-size: cover;
+      background-color: #0f172a;
       color: #f8fafc;
       min-height: 100vh;
       display: flex;
@@ -40,10 +41,10 @@
     }
 
     .card {
-      background: rgba(30, 41, 59, 0.68);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       padding: 24px 20px;
       border-radius: 28px;
       width: 100%;
@@ -54,37 +55,35 @@
       transition: all 0.3s ease;
     }
 
-    /* Cursive Font for Headings & Signature */
-    .cursive {
-      font-family: 'Dancing Script', cursive;
-    }
-
     h1 {
       font-family: 'Dancing Script', cursive;
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 700;
       margin-bottom: 4px;
       color: #f8fafc;
-      letter-spacing: 0.5px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      letter-spacing: 0.6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
     }
 
     p.sub {
-      font-size: 13px;
-      color: #cbd5e1;
+      font-family: 'Dancing Script', cursive;
+      font-size: 20px;
+      color: #e2e8f0;
       margin-bottom: 16px;
-      min-height: 18px;
-      line-height: 1.4;
+      min-height: 24px;
+      line-height: 1.3;
       transition: color 0.3s ease;
     }
 
     button {
       width: 100%;
-      padding: 13px;
+      padding: 12px;
       border: none;
       border-radius: 16px;
-      font-size: 14px;
-      font-weight: 600;
+      font-family: 'Dancing Script', cursive;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
       cursor: pointer;
       margin-bottom: 10px;
       transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease;
@@ -118,26 +117,30 @@
     }
 
     .btn-tool {
+      font-family: 'Poppins', sans-serif;
       background: rgba(51, 65, 85, 0.8);
       color: #f8fafc;
       padding: 9px 6px;
       font-size: 12px;
+      font-weight: 500;
       margin-bottom: 0;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
     .btn-tool.selected {
       background: #38bdf8;
       color: #0f172a;
+      font-weight: 600;
       box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
     }
 
     .link-btn {
+      font-family: 'Dancing Script', cursive;
       background: none;
       border: none;
       color: #38bdf8;
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 19px;
+      font-weight: 600;
       padding: 6px;
       margin-bottom: 0;
       text-decoration: underline;
@@ -147,7 +150,7 @@
       width: 100%;
       padding: 12px;
       border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(15, 23, 42, 0.65);
       color: white;
       margin-bottom: 14px;
@@ -222,8 +225,10 @@
       outline: none;
     }
     .type-bar button {
+      font-family: 'Poppins', sans-serif;
       width: auto;
       padding: 9px 16px;
+      font-size: 13px;
       margin-bottom: 0;
       border-radius: 12px;
       background: linear-gradient(135deg, #22c55e, #16a34a);
@@ -273,6 +278,7 @@
       pointer-events: none;
     }
     #toggleDockBtn {
+      font-family: 'Poppins', sans-serif;
       display: none;
       position: fixed;
       top: 10px; right: 10px;
@@ -294,14 +300,15 @@
     .watermark {
       margin-top: 16px;
       padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 13px;
-      color: rgba(226, 232, 240, 0.75);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: 'Dancing Script', cursive;
+      font-size: 19px;
+      color: rgba(226, 232, 240, 0.85);
       user-select: none;
     }
     .watermark span {
       font-family: 'Dancing Script', cursive;
-      font-size: 21px;
+      font-size: 23px;
       font-weight: 700;
       color: #38bdf8;
       margin-left: 4px;
@@ -338,11 +345,11 @@
     <p class="sub" id="cmdStatus" style="color: #38bdf8;">Ready</p>
 
     <div class="row">
-      <button class="btn-lock" onclick="sendCommand('LOCK')">🔒 LOCK</button>
-      <button class="btn-unlock" onclick="sendCommand('UNLOCK')">🔓 UNLOCK</button>
+      <button class="btn-lock" onclick="sendCommand('LOCK')">🔒 Lock</button>
+      <button class="btn-unlock" onclick="sendCommand('UNLOCK')">🔓 Unlock</button>
     </div>
 
-    <button class="btn-live" id="liveToggleBtn" onclick="toggleLiveVideo()">🖥️ CONNECT LIVE ACCESS</button>
+    <button class="btn-live" id="liveToggleBtn" onclick="toggleLiveVideo()">🖥️ Connect Live Access</button>
 
     <!-- Live Interactive Screen Box -->
     <div id="videoBox">
@@ -408,8 +415,7 @@
       document.getElementById("pinScreen").style.display = "none";
       document.getElementById("resetScreen").style.display = "none";
       document.getElementById("remoteScreen").style.display = "none";
-      const target = document.getElementById(screenId);
-      target.style.display = "block";
+      document.getElementById(screenId).style.display = "block";
     }
 
     function checkPin() {
@@ -516,7 +522,7 @@
         activeStreamBaseUrl = "";
         img.src = "";
         videoBox.style.display = "none";
-        btn.innerText = "🖥️ CONNECT LIVE ACCESS";
+        btn.innerText = "🖥️ Connect Live Access";
         btn.classList.remove("active");
         statusEl.innerText = "Live access band kar diya gaya.";
         return;
@@ -536,9 +542,9 @@
             img.src = activeStreamBaseUrl + "/video_feed?t=" + Date.now();
             videoBox.style.display = "block";
             isWatching = true;
-            btn.innerText = "⏹ DISCONNECT ACCESS";
+            btn.innerText = "⏹ Disconnect Access";
             btn.classList.add("active");
-            statusEl.innerText = "🟢 Connected: Screen par tap karke mouse chalayein";
+            statusEl.innerText = "Connected: Screen par tap karke mouse chalayein";
             statusEl.style.color = "#22c55e";
             return;
           }
