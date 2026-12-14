@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>PC Remote Access</title>
+  <title>Laptop Remote Access</title>
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0f172a">
-  <!-- Google Fonts: Cursive (Dancing Script) + Clean UI (Poppins) -->
+  <meta name="theme-color" content="#070d1f">
+  <!-- Cursive (Dancing Script) + Clean UI Font (Poppins) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <style>
     * {
@@ -21,142 +21,266 @@
     }
 
     body {
-      /* GitHub repo mein 'bg.jpg' upload karein (ya yahan file ka naam badlein) */
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.45), rgba(2, 6, 23, 0.65)),
-                  url('bg.jpg') no-repeat center center fixed;
+      /* Blurred Bokeh Tech Desk Background + bg.jpg fallback */
+      background-color: #060b19;
+      background-image:
+        radial-gradient(circle at 72% 18%, rgba(56, 189, 248, 0.35) 0%, transparent 32%),
+        radial-gradient(circle at 88% 26%, rgba(168, 85, 247, 0.32) 0%, transparent 30%),
+        radial-gradient(circle at 22% 16%, rgba(30, 64, 175, 0.35) 0%, transparent 35%),
+        radial-gradient(circle at 50% 88%, rgba(37, 99, 235, 0.25) 0%, transparent 45%),
+        linear-gradient(180deg, rgba(6, 11, 25, 0.55) 0%, rgba(4, 8, 20, 0.85) 100%),
+        url('bg.jpg');
       background-size: cover;
-      background-color: #0f172a;
+      background-position: center;
+      background-attachment: fixed;
       color: #f8fafc;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 14px;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Floating Bokeh Lights */
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(45px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    body::before {
+      width: 220px; height: 220px;
+      background: rgba(56, 189, 248, 0.18);
+      top: 8%; right: 10%;
+    }
+    body::after {
+      width: 200px; height: 200px;
+      background: rgba(139, 92, 246, 0.18);
+      bottom: 10%; left: 8%;
     }
 
     @keyframes smoothFadeIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      from { opacity: 0; transform: translateY(16px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    /* Glassmorphic Card Matching Reference Image */
     .card {
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 24px 20px;
-      border-radius: 28px;
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(165deg, rgba(22, 34, 62, 0.65) 0%, rgba(10, 17, 36, 0.82) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 197, 255, 0.25);
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.7),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      padding: 28px 22px 22px;
+      border-radius: 32px;
       width: 100%;
-      max-width: 440px;
+      max-width: 410px;
       text-align: center;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55);
       animation: smoothFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-      transition: all 0.3s ease;
     }
 
-    h1 {
+    /* Glowing Laptop + Wi-Fi SVG Icon */
+    .hero-icon {
+      width: 96px;
+      height: 82px;
+      margin: 0 auto 10px;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.75));
+    }
+
+    /* Two-Tone Cursive Title */
+    .brand-title {
       font-family: 'Dancing Script', cursive;
-      font-size: 34px;
+      font-size: 36px;
       font-weight: 700;
-      margin-bottom: 4px;
-      color: #f8fafc;
-      letter-spacing: 0.6px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      line-height: 1.15;
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
     }
-
-    p.sub {
+    .brand-title .white-text {
       font-family: 'Dancing Script', cursive;
-      font-size: 20px;
-      color: #e2e8f0;
-      margin-bottom: 16px;
-      min-height: 24px;
-      line-height: 1.3;
-      transition: color 0.3s ease;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.25);
     }
-
-    button {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 16px;
+    .brand-title .blue-text {
       font-family: 'Dancing Script', cursive;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      margin-bottom: 10px;
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease;
-    }
-
-    button:active {
-      transform: scale(0.95);
-    }
-
-    .row { display: flex; gap: 10px; }
-    .row button { width: 50%; }
-
-    .btn-lock {
-      background: linear-gradient(135deg, #ef4444, #dc2626);
-      color: white;
-      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.3);
-    }
-    .btn-unlock {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: white;
-      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.3);
-    }
-    .btn-live {
-      background: linear-gradient(135deg, #3b82f6, #2563eb);
-      color: white;
-      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.3);
-    }
-    .btn-live.active {
-      background: linear-gradient(135deg, #ec4899, #db2777);
-      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.35);
-    }
-
-    .btn-tool {
-      font-family: 'Poppins', sans-serif;
-      background: rgba(51, 65, 85, 0.8);
-      color: #f8fafc;
-      padding: 9px 6px;
-      font-size: 12px;
-      font-weight: 500;
-      margin-bottom: 0;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .btn-tool.selected {
-      background: #38bdf8;
-      color: #0f172a;
-      font-weight: 600;
-      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
-    }
-
-    .link-btn {
-      font-family: 'Dancing Script', cursive;
-      background: none;
-      border: none;
       color: #38bdf8;
-      font-size: 19px;
-      font-weight: 600;
-      padding: 6px;
-      margin-bottom: 0;
-      text-decoration: underline;
+      text-shadow: 0 0 16px rgba(56, 189, 248, 0.7);
     }
 
+    /* Subtitle with Horizontal Side Lines */
+    .subtitle-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .subtitle-line::before, .subtitle-line::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.45), transparent);
+    }
+    .subtitle-line span {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    p.status-msg {
+      font-size: 12.5px;
+      color: #38bdf8;
+      margin-bottom: 14px;
+      min-height: 18px;
+      transition: all 0.25s ease;
+    }
+
+    /* Glowing Pill Action Buttons (Matching Image) */
+    .pill-btn {
+      width: 100%;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 18px;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+    }
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+    .pill-btn .btn-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .pill-btn svg.icon-left {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .pill-btn svg.icon-arrow {
+      width: 18px;
+      height: 18px;
+      opacity: 0.9;
+    }
+
+    .btn-red {
+      background: linear-gradient(90deg, #e11d48 0%, #f43f5e 100%);
+      box-shadow: 0 8px 24px rgba(244, 63, 94, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    }
+    .btn-green {
+      background: linear-gradient(90deg, #10b981 0%, #22c55e 100%);
+      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    }
+    .btn-blue {
+      background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 50%, #3b82f6 100%);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    }
+    .btn-blue.active {
+      background: linear-gradient(90deg, #be185d 0%, #ec4899 100%);
+      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.45);
+    }
+
+    /* Expandable Sub-Menus for PC ON/OFF and LOCK/UNLOCK */
+    .sub-drawer {
+      display: none;
+      gap: 8px;
+      margin-top: -6px;
+      margin-bottom: 14px;
+      animation: smoothFadeIn 0.25s ease;
+    }
+    .sub-drawer.open {
+      display: flex;
+    }
+    .mini-pill {
+      flex: 1;
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 23, 42, 0.85);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .mini-pill:active { transform: scale(0.95); }
+    .mini-pill.danger { border-color: rgba(244, 63, 94, 0.5); color: #fda4af; }
+    .mini-pill.success { border-color: rgba(34, 197, 94, 0.5); color: #86efac; }
+
+    /* Divider with Center Blue Dot */
+    .dot-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 8px 0 16px;
+    }
+    .dot-divider::before, .dot-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(148, 163, 184, 0.22);
+    }
+    .dot-divider span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+
+    /* Pill Reset PIN Button */
+    .reset-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 16px;
+      transition: all 0.2s ease;
+    }
+    .reset-pill-btn:active {
+      transform: scale(0.96);
+      border-color: #38bdf8;
+    }
+
+    /* PIN Input Styling */
     input.pin-input {
       width: 100%;
-      padding: 12px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(15, 23, 42, 0.65);
-      color: white;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 197, 255, 0.25);
+      background: rgba(9, 14, 28, 0.75);
+      color: #ffffff;
       margin-bottom: 14px;
       text-align: center;
-      font-size: 18px;
-      letter-spacing: 5px;
+      font-size: 20px;
+      letter-spacing: 6px;
       outline: none;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
@@ -165,14 +289,36 @@
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
     }
 
+    /* Footer Watermark Matching Image */
+    .watermark {
+      font-size: 13px;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      user-select: none;
+    }
+    .watermark .dev-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: 22px;
+      font-weight: 700;
+      color: #38bdf8;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+    }
+    .watermark .heart {
+      color: #38bdf8;
+      font-size: 15px;
+    }
+
     /* Live Screen & Touch Container */
     #videoBox {
       display: none;
-      margin-top: 10px;
-      background: rgba(2, 6, 23, 0.78);
+      margin-bottom: 14px;
+      background: rgba(5, 10, 24, 0.88);
       padding: 8px;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
       animation: smoothFadeIn 0.35s ease;
     }
     #touchWrapper {
@@ -199,15 +345,28 @@
       transform: translate(-50%, -50%);
       pointer-events: none;
       display: none;
-      transition: transform 0.2s ease, opacity 0.2s ease;
     }
 
-    /* Control Bar Below Screen */
     .control-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       margin-top: 8px;
+    }
+    .btn-tool {
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      padding: 8px 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+    }
+    .btn-tool.selected {
+      background: #38bdf8;
+      color: #060b19;
+      font-weight: 700;
     }
     .type-bar {
       display: flex;
@@ -217,24 +376,25 @@
     .type-bar input {
       flex: 1;
       padding: 9px 12px;
-      border-radius: 12px;
+      border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.15);
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.85);
       color: white;
-      font-size: 13px;
+      font-size: 12.5px;
       outline: none;
     }
     .type-bar button {
-      font-family: 'Poppins', sans-serif;
-      width: auto;
-      padding: 9px 16px;
-      font-size: 13px;
-      margin-bottom: 0;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #22c55e, #16a34a);
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      background: #22c55e;
+      color: white;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
     }
 
-    /* True Landscape Full Screen Mode */
+    /* Landscape Full Screen Mode */
     #videoBox.fullscreen-mode {
       position: fixed;
       top: 0; left: 0;
@@ -258,17 +418,15 @@
       width: 100vw; height: 100vh;
       object-fit: contain;
     }
-
-    /* Floating Compact Controls in Landscape Full Screen */
     #videoBox.fullscreen-mode .controls-dock {
       position: fixed;
       bottom: 8px; left: 50%;
       transform: translateX(-50%);
       width: 94vw; max-width: 680px;
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.82);
       backdrop-filter: blur(8px);
       padding: 6px 10px;
-      border-radius: 16px;
+      border-radius: 14px;
       border: 1px solid rgba(148, 163, 184, 0.3);
       z-index: 10000;
       transition: opacity 0.25s ease;
@@ -278,41 +436,20 @@
       pointer-events: none;
     }
     #toggleDockBtn {
-      font-family: 'Poppins', sans-serif;
       display: none;
       position: fixed;
       top: 10px; right: 10px;
-      width: auto;
       padding: 8px 12px;
       font-size: 12px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.82);
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85);
       color: #38bdf8;
       border: 1px solid #475569;
       z-index: 10001;
-      margin: 0;
+      cursor: pointer;
     }
     #videoBox.fullscreen-mode #toggleDockBtn {
       display: block;
-    }
-
-    /* Cursive Developer Watermark */
-    .watermark {
-      margin-top: 16px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      font-family: 'Dancing Script', cursive;
-      font-size: 19px;
-      color: rgba(226, 232, 240, 0.85);
-      user-select: none;
-    }
-    .watermark span {
-      font-family: 'Dancing Script', cursive;
-      font-size: 23px;
-      font-weight: 700;
-      color: #38bdf8;
-      margin-left: 4px;
-      letter-spacing: 0.5px;
     }
   </style>
 </head>
@@ -320,38 +457,124 @@
 
   <!-- 1. PIN Login Screen -->
   <div class="card" id="pinScreen">
-    <h1>App Security PIN</h1>
-    <p class="sub" id="status">Apna 4-digit PIN dalein</p>
+    <!-- Glowing Laptop + Signal SVG -->
+    <svg class="hero-icon" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 24C53 16 67 16 76 24" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M35 15C49 3 71 3 85 15" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
+      <rect x="26" y="34" width="68" height="44" rx="6" stroke="#e0f2fe" stroke-width="4" fill="rgba(56,189,248,0.1)"/>
+      <path d="M60 44V54" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M51 48.5C48.5 51 47 54.3 47 58C47 65.2 52.8 71 60 71C67.2 71 73 65.2 73 58C73 54.3 71.5 51 69 48.5" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M16 80H104L98 88H22L16 80Z" fill="#e0f2fe"/>
+    </svg>
+
+    <div class="brand-title">
+      <span class="white-text">Laptop</span> <span class="blue-text">Remote Access</span>
+    </div>
+    <div class="subtitle-line"><span>Security PIN Verification</span></div>
+
+    <p class="status-msg" id="status">Apna 4-digit PIN dalein</p>
     <input type="password" class="pin-input" id="pinInput" maxlength="4" placeholder="••••" inputmode="numeric">
-    <button class="btn-unlock" onclick="checkPin()">Open Remote</button>
-    <button class="link-btn" onclick="sendEmailOTP()">Forgot PIN?</button>
-    <div class="watermark">Developed by <span>Divyansh Pal</span></div>
+
+    <button class="pill-btn btn-green" onclick="checkPin()">
+      <span class="btn-left">
+        <svg class="icon-left" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 5a3 3 0 1 1 6 0v3H9V7zm3 7a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>
+        OPEN REMOTE
+      </span>
+      <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <div class="dot-divider"><span></span></div>
+
+    <button class="reset-pill-btn" onclick="sendEmailOTP()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Forgot PIN?
+    </button>
+
+    <div class="watermark">Developed by <span class="dev-name">Divyansh Pal</span> <span class="heart">♡</span></div>
   </div>
 
   <!-- 2. OTP & New PIN Reset Screen -->
   <div class="card" id="resetScreen" style="display: none;">
-    <h1>Reset App PIN</h1>
-    <p class="sub" id="resetStatus">Registered email par bheja gaya OTP dalein</p>
+    <div class="brand-title">
+      <span class="white-text">Reset</span> <span class="blue-text">Security PIN</span>
+    </div>
+    <div class="subtitle-line"><span>Email OTP Verification</span></div>
+
+    <p class="status-msg" id="resetStatus">Registered email par bheja gaya OTP dalein</p>
     <input type="text" class="pin-input" id="otpInput" maxlength="6" placeholder="6-Digit OTP" inputmode="numeric">
     <input type="password" class="pin-input" id="newPinInput" maxlength="4" placeholder="Naya 4-Digit PIN" inputmode="numeric">
-    <button class="btn-live" onclick="verifyAndSavePin()">Save New PIN</button>
-    <button class="link-btn" onclick="showScreen('pinScreen')">Back to Login</button>
-    <div class="watermark">Developed by <span>Divyansh Pal</span></div>
+
+    <button class="pill-btn btn-blue" onclick="verifyAndSavePin()">
+      <span class="btn-left">SAVE NEW PIN</span>
+      <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <button class="reset-pill-btn" onclick="showScreen('pinScreen')">← Back to Login</button>
+    <div class="watermark">Developed by <span class="dev-name">Divyansh Pal</span> <span class="heart">♡</span></div>
   </div>
 
-  <!-- 3. Main Remote Control + Landscape Full Screen Access -->
+  <!-- 3. Main Remote Control Screen (Exact Reference UI) -->
   <div class="card" id="remoteScreen" style="display: none;">
-    <h1>Laptop Remote Access</h1>
-    <p class="sub" id="cmdStatus" style="color: #38bdf8;">Ready</p>
+    <!-- Glowing Laptop + Signal SVG -->
+    <svg class="hero-icon" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M44 24C53 16 67 16 76 24" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M35 15C49 3 71 3 85 15" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
+      <rect x="26" y="34" width="68" height="44" rx="6" stroke="#e0f2fe" stroke-width="4" fill="rgba(56,189,248,0.1)"/>
+      <path d="M60 44V54" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M51 48.5C48.5 51 47 54.3 47 58C47 65.2 52.8 71 60 71C67.2 71 73 65.2 73 58C73 54.3 71.5 51 69 48.5" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M16 80H104L98 88H22L16 80Z" fill="#e0f2fe"/>
+    </svg>
 
-    <div class="row">
-      <button class="btn-lock" onclick="sendCommand('LOCK')">🔒 Lock</button>
-      <button class="btn-unlock" onclick="sendCommand('UNLOCK')">🔓 Unlock</button>
+    <div class="brand-title">
+      <span class="white-text">Laptop</span> <span class="blue-text">Remote Access</span>
+    </div>
+    <div class="subtitle-line"><span>Control Your PC From Anywhere</span></div>
+
+    <p class="status-msg" id="cmdStatus">Ready to Control</p>
+
+    <!-- 1. Red Button: PC ON / OFF -->
+    <button class="pill-btn btn-red" onclick="toggleDrawer('powerDrawer')">
+      <span class="btn-left">
+        <svg class="icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M12 2v10"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
+        </svg>
+        PC ON / OFF
+      </span>
+      <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <div class="sub-drawer" id="powerDrawer">
+      <button class="mini-pill danger" onclick="sendCommand('SHUTDOWN')">⏻ Shutdown</button>
+      <button class="mini-pill" onclick="sendCommand('RESTART')">🔄 Restart</button>
+      <button class="mini-pill" onclick="sendCommand('SLEEP')">🌙 Sleep</button>
     </div>
 
-    <button class="btn-live" id="liveToggleBtn" onclick="toggleLiveVideo()">🖥️ Connect Live Access</button>
+    <!-- 2. Green Button: LOCK / UNLOCK -->
+    <button class="pill-btn btn-green" onclick="toggleDrawer('lockDrawer')">
+      <span class="btn-left">
+        <svg class="icon-left" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 5a3 3 0 1 1 6 0v3H9V7zm3 7a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/>
+        </svg>
+        LOCK / UNLOCK
+      </span>
+      <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <div class="sub-drawer" id="lockDrawer">
+      <button class="mini-pill danger" onclick="sendCommand('LOCK')">🔒 Lock PC</button>
+      <button class="mini-pill success" onclick="sendCommand('UNLOCK')">🔓 Unlock PC</button>
+    </div>
 
-    <!-- Live Interactive Screen Box -->
+    <!-- 3. Blue Button: CONNECT LIVE ACCESS -->
+    <button class="pill-btn btn-blue" id="liveToggleBtn" onclick="toggleLiveVideo()">
+      <span class="btn-left">
+        <svg class="icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+        <span id="liveBtnLabel">CONNECT LIVE ACCESS</span>
+      </span>
+      <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <!-- Live Interactive Screen & Touch Mouse/Keyboard Box -->
     <div id="videoBox">
       <button id="toggleDockBtn" onclick="toggleControlsDock()">🎛️ Controls</button>
 
@@ -382,8 +605,16 @@
       </div>
     </div>
 
-    <button class="link-btn" style="margin-top: 10px;" onclick="sendEmailOTP()">Change / Reset PIN</button>
-    <div class="watermark">Developed by <span>Divyansh Pal</span></div>
+    <div class="dot-divider"><span></span></div>
+
+    <!-- Change / Reset PIN Pill Button -->
+    <button class="reset-pill-btn" onclick="sendEmailOTP()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Change / Reset PIN
+    </button>
+
+    <!-- Footer Watermark -->
+    <div class="watermark">Developed by <span class="dev-name">Divyansh Pal</span> <span class="heart">♡</span></div>
   </div>
 
   <script>
@@ -401,6 +632,14 @@
     let isFullScreen = false;
     let activeStreamBaseUrl = "";
     let clickMode = "click";
+
+    function toggleDrawer(drawerId) {
+      const el = document.getElementById(drawerId);
+      const isOpen = el.classList.contains("open");
+      document.getElementById("powerDrawer").classList.remove("open");
+      document.getElementById("lockDrawer").classList.remove("open");
+      if (!isOpen) el.classList.add("open");
+    }
 
     function maskEmail(email) {
       const [user, domain] = email.split("@");
@@ -426,7 +665,7 @@
         showScreen("remoteScreen");
       } else {
         statusEl.innerText = "Galat PIN! Dobara try karein.";
-        statusEl.style.color = "#ef4444";
+        statusEl.style.color = "#f43f5e";
       }
     }
 
@@ -455,10 +694,10 @@
       } catch (err) {
         const errMsg = "Email Error: " + (err.text || "Template settings check karein");
         statusEl.innerText = errMsg;
-        statusEl.style.color = "#ef4444";
+        statusEl.style.color = "#f43f5e";
         if (cmdStatusEl) {
           cmdStatusEl.innerText = errMsg;
-          cmdStatusEl.style.color = "#ef4444";
+          cmdStatusEl.style.color = "#f43f5e";
         }
       }
     }
@@ -470,12 +709,12 @@
 
       if (!generatedOTP || enteredOtp !== generatedOTP) {
         resetStatus.innerText = "Galat OTP! Apna registered email check karein.";
-        resetStatus.style.color = "#ef4444";
+        resetStatus.style.color = "#f43f5e";
         return;
       }
       if (!/^\d{4}$/.test(newPin)) {
         resetStatus.innerText = "Naya PIN sirf 4 digits ka hona chahiye!";
-        resetStatus.style.color = "#ef4444";
+        resetStatus.style.color = "#f43f5e";
         return;
       }
 
@@ -488,7 +727,7 @@
 
     async function sendCommand(mode) {
       const statusEl = document.getElementById("cmdStatus");
-      statusEl.innerText = "Command bheja ja raha hai...";
+      statusEl.innerText = `${mode} command bheja ja raha hai...`;
       statusEl.style.color = "#facc15";
 
       try {
@@ -498,20 +737,21 @@
         const alreadySet = !data.ok && data.description && data.description.includes("not modified");
 
         if (data.ok || alreadySet) {
-          statusEl.innerText = mode === 'LOCK' ? "Locked! (2 sec mein lock hoga)" : "Unlocked! (2 sec mein khulega)";
-          statusEl.style.color = mode === 'LOCK' ? "#ef4444" : "#22c55e";
+          statusEl.innerText = `${mode} Sent! (2 sec mein apply hoga)`;
+          statusEl.style.color = (mode === 'UNLOCK') ? "#22c55e" : "#f43f5e";
         } else {
           statusEl.innerText = "Telegram Error: " + data.description;
-          statusEl.style.color = "#ef4444";
+          statusEl.style.color = "#f43f5e";
         }
       } catch (err) {
         statusEl.innerText = "Internet connection check karein!";
-        statusEl.style.color = "#ef4444";
+        statusEl.style.color = "#f43f5e";
       }
     }
 
     async function toggleLiveVideo() {
       const btn = document.getElementById("liveToggleBtn");
+      const label = document.getElementById("liveBtnLabel");
       const videoBox = document.getElementById("videoBox");
       const img = document.getElementById("liveStreamImg");
       const statusEl = document.getElementById("cmdStatus");
@@ -522,9 +762,10 @@
         activeStreamBaseUrl = "";
         img.src = "";
         videoBox.style.display = "none";
-        btn.innerText = "🖥️ Connect Live Access";
+        label.innerText = "CONNECT LIVE ACCESS";
         btn.classList.remove("active");
         statusEl.innerText = "Live access band kar diya gaya.";
+        statusEl.style.color = "#38bdf8";
         return;
       }
 
@@ -542,18 +783,18 @@
             img.src = activeStreamBaseUrl + "/video_feed?t=" + Date.now();
             videoBox.style.display = "block";
             isWatching = true;
-            btn.innerText = "⏹ Disconnect Access";
+            label.innerText = "DISCONNECT LIVE ACCESS";
             btn.classList.add("active");
-            statusEl.innerText = "Connected: Screen par tap karke mouse chalayein";
+            statusEl.innerText = "Connected: Screen par tap karke control karein";
             statusEl.style.color = "#22c55e";
             return;
           }
         }
         statusEl.innerText = "Laptop script chalu karein (Stream URL nahi mila)!";
-        statusEl.style.color = "#ef4444";
+        statusEl.style.color = "#f43f5e";
       } catch (e) {
         statusEl.innerText = "Connection error! Internet check karein.";
-        statusEl.style.color = "#ef4444";
+        statusEl.style.color = "#f43f5e";
       }
     }
 
