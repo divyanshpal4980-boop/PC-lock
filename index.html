@@ -78,17 +78,39 @@
       width: auto; padding: 9px 14px; margin-bottom: 0; border-radius: 10px; background: #22c55e;
     }
 
-    /* Full Screen Mode */
+    /* True Landscape Full Screen Mode */
     #videoBox.fullscreen-mode {
       position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-      margin: 0; padding: 6px; border-radius: 0; border: none; z-index: 9999;
-      display: flex; flex-direction: column; justify-content: space-between; background: #000;
+      margin: 0; padding: 0; border-radius: 0; border: none; z-index: 9999;
+      background: #000; display: flex; align-items: center; justify-content: center;
     }
     #videoBox.fullscreen-mode #touchWrapper {
-      flex: 1; display: flex; align-items: center; justify-content: center;
+      width: 100vw; height: 100vh; border-radius: 0;
+      display: flex; align-items: center; justify-content: center;
     }
     #videoBox.fullscreen-mode #liveStreamImg {
-      max-height: 78vh; width: auto; max-width: 100%; object-fit: contain;
+      width: 100vw; height: 100vh; object-fit: contain;
+    }
+
+    /* Floating Compact Controls in Landscape Full Screen */
+    #videoBox.fullscreen-mode .controls-dock {
+      position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%);
+      width: 94vw; max-width: 680px; background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(6px); padding: 6px 10px; border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.3); z-index: 10000;
+      transition: opacity 0.25s;
+    }
+    #videoBox.fullscreen-mode .controls-dock.hidden-dock {
+      opacity: 0; pointer-events: none;
+    }
+    #toggleDockBtn {
+      display: none; position: fixed; top: 10px; right: 10px; width: auto;
+      padding: 8px 12px; font-size: 12px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.8); color: #38bdf8; border: 1px solid #475569;
+      z-index: 10001; margin: 0;
+    }
+    #videoBox.fullscreen-mode #toggleDockBtn {
+      display: block;
     }
   </style>
 </head>
@@ -113,7 +135,7 @@
     <button class="link-btn" onclick="showScreen('pinScreen')">Back to Login</button>
   </div>
 
-  <!-- 3. Main Remote Control + Full Touch & Keyboard Access -->
+  <!-- 3. Main Remote Control + Landscape Full Screen Access -->
   <div class="card" id="remoteScreen" style="display: none;">
     <h1>Laptop Remote Access</h1>
     <p class="sub" id="cmdStatus" style="color: #38bdf8;">Ready</p>
@@ -127,30 +149,32 @@
 
     <!-- Live Interactive Screen Box -->
     <div id="videoBox">
+      <button id="toggleDockBtn" onclick="toggleControlsDock()">🎛️ Controls</button>
+
       <div id="touchWrapper" onclick="handleScreenTap(event)">
         <img id="liveStreamImg" src="" alt="Live PC Screen">
         <div id="tapDot"></div>
       </div>
 
-      <!-- Click Mode & Scroll Tools -->
-      <div class="control-grid">
-        <button class="btn-tool selected" id="modeClick" onclick="setClickMode('click')">👆 Click</button>
-        <button class="btn-tool" id="modeDouble" onclick="setClickMode('double_click')">✌️ 2x Click</button>
-        <button class="btn-tool" id="modeRight" onclick="setClickMode('right_click')">🖱️ Right</button>
-        <button class="btn-tool" id="fullScreenBtn" onclick="toggleFullScreen()">⛶ Full</button>
-      </div>
+      <div class="controls-dock" id="controlsDock">
+        <div class="control-grid">
+          <button class="btn-tool selected" id="modeClick" onclick="setClickMode('click')">👆 Click</button>
+          <button class="btn-tool" id="modeDouble" onclick="setClickMode('double_click')">✌️ 2x Click</button>
+          <button class="btn-tool" id="modeRight" onclick="setClickMode('right_click')">🖱️ Right</button>
+          <button class="btn-tool" id="fullScreenBtn" onclick="toggleFullScreen()">⛶ Landscape</button>
+        </div>
 
-      <div class="control-grid">
-        <button class="btn-tool" onclick="sendControl({action:'scroll', amount: 300})">⬆️ Scroll Up</button>
-        <button class="btn-tool" onclick="sendControl({action:'scroll', amount: -300})">⬇️ Scroll Dn</button>
-        <button class="btn-tool" onclick="sendControl({action:'key', key:'backspace'})">⌫ Back</button>
-        <button class="btn-tool" onclick="sendControl({action:'key', key:'enter'})">⏎ Enter</button>
-      </div>
+        <div class="control-grid">
+          <button class="btn-tool" onclick="sendControl({action:'scroll', amount: 300})">⬆️ Up</button>
+          <button class="btn-tool" onclick="sendControl({action:'scroll', amount: -300})">⬇️ Down</button>
+          <button class="btn-tool" onclick="sendControl({action:'key', key:'backspace'})">⌫ Back</button>
+          <button class="btn-tool" onclick="sendControl({action:'key', key:'enter'})">⏎ Enter</button>
+        </div>
 
-      <!-- Keyboard Typing Bar -->
-      <div class="type-bar">
-        <input type="text" id="typeInput" placeholder="Laptop par type karein...">
-        <button onclick="sendTypedText()">Send</button>
+        <div class="type-bar">
+          <input type="text" id="typeInput" placeholder="Laptop par type karein...">
+          <button onclick="sendTypedText()">Send</button>
+        </div>
       </div>
     </div>
 
@@ -288,7 +312,7 @@
       const statusEl = document.getElementById("cmdStatus");
 
       if (isWatching) {
-        if (isFullScreen) toggleFullScreen();
+        if (isFullScreen) await toggleFullScreen();
         isWatching = false;
         activeStreamBaseUrl = "";
         img.src = "";
@@ -335,24 +359,41 @@
       document.getElementById("modeRight").classList.toggle("selected", mode === "right_click");
     }
 
-    // Live Screen Image par Touch/Tap Coordinates Nikal Kar Laptop Ko Bhejna
+    // Exact Rendered Image Area Par Touch Coordinates Nikalna (Object-Fit Contain Safe)
     function handleScreenTap(event) {
       if (!activeStreamBaseUrl) return;
       const img = document.getElementById("liveStreamImg");
       const rect = img.getBoundingClientRect();
 
-      const tapX = event.clientX - rect.left;
-      const tapY = event.clientY - rect.top;
+      const natRatio = (img.naturalWidth || 16) / (img.naturalHeight || 9);
+      const boxRatio = rect.width / rect.height;
 
-      if (tapX < 0 || tapY < 0 || tapX > rect.width || tapY > rect.height) return;
+      let renderW = rect.width;
+      let renderH = rect.height;
+      let offsetX = 0;
+      let offsetY = 0;
 
-      const normX = tapX / rect.width;
-      const normY = tapY / rect.height;
+      if (boxRatio > natRatio) {
+        renderW = rect.height * natRatio;
+        offsetX = (rect.width - renderW) / 2;
+      } else {
+        renderH = rect.width / natRatio;
+        offsetY = (rect.height - renderH) / 2;
+      }
 
-      // Visual tap feedback dot dikhana
+      const tapX = event.clientX - rect.left - offsetX;
+      const tapY = event.clientY - rect.top - offsetY;
+
+      if (tapX < 0 || tapY < 0 || tapX > renderW || tapY > renderH) return;
+
+      const normX = tapX / renderW;
+      const normY = tapY / renderH;
+
+      // Visual tap feedback dot
+      const wrapperRect = document.getElementById("touchWrapper").getBoundingClientRect();
       const dot = document.getElementById("tapDot");
-      dot.style.left = event.offsetX + "px";
-      dot.style.top = event.offsetY + "px";
+      dot.style.left = (event.clientX - wrapperRect.left) + "px";
+      dot.style.top = (event.clientY - wrapperRect.top) + "px";
       dot.style.display = "block";
       setTimeout(() => { dot.style.display = "none"; }, 300);
 
@@ -382,7 +423,11 @@
       } catch (e) {}
     }
 
-    function toggleFullScreen() {
+    function toggleControlsDock() {
+      document.getElementById("controlsDock").classList.toggle("hidden-dock");
+    }
+
+    async function toggleFullScreen() {
       const videoBox = document.getElementById("videoBox");
       const fsBtn = document.getElementById("fullScreenBtn");
 
@@ -390,17 +435,43 @@
       if (isFullScreen) {
         videoBox.classList.add("fullscreen-mode");
         fsBtn.innerText = "✕ Exit";
-        if (videoBox.requestFullscreen) {
-          videoBox.requestFullscreen().catch(() => {});
-        }
+        try {
+          if (videoBox.requestFullscreen) {
+            await videoBox.requestFullscreen();
+          }
+          if (screen.orientation && screen.orientation.lock) {
+            await screen.orientation.lock("landscape");
+          }
+        } catch (e) {}
       } else {
         videoBox.classList.remove("fullscreen-mode");
-        fsBtn.innerText = "⛶ Full";
-        if (document.fullscreenElement && document.exitFullscreen) {
-          document.exitFullscreen().catch(() => {});
-        }
+        document.getElementById("controlsDock").classList.remove("hidden-dock");
+        fsBtn.innerText = "⛶ Landscape";
+        try {
+          if (screen.orientation && screen.orientation.unlock) {
+            screen.orientation.unlock();
+          }
+          if (document.fullscreenElement && document.exitFullscreen) {
+            await document.exitFullscreen();
+          }
+        } catch (e) {}
       }
     }
+
+    // Agar user phone ke system back gesture se fullscreen band kare toh UI sync rakhein
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && isFullScreen) {
+        isFullScreen = false;
+        document.getElementById("videoBox").classList.remove("fullscreen-mode");
+        document.getElementById("controlsDock").classList.remove("hidden-dock");
+        document.getElementById("fullScreenBtn").innerText = "⛶ Landscape";
+        try {
+          if (screen.orientation && screen.orientation.unlock) {
+            screen.orientation.unlock();
+          }
+        } catch (e) {}
+      }
+    });
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
