@@ -6,7 +6,6 @@
   <title>Laptop Remote Access</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#070d1f">
-  <!-- Cursive (Dancing Script) + Clean UI Font (Poppins) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,7 +20,6 @@
     }
 
     body {
-      /* Blurred Bokeh Tech Desk Background + bg.jpg fallback */
       background-color: #060b19;
       background-image:
         radial-gradient(circle at 72% 18%, rgba(56, 189, 248, 0.35) 0%, transparent 32%),
@@ -43,7 +41,6 @@
       overflow-x: hidden;
     }
 
-    /* Ambient Floating Bokeh Lights */
     body::before, body::after {
       content: "";
       position: fixed;
@@ -68,7 +65,6 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Glassmorphic Card Matching Reference Image */
     .card {
       position: relative;
       z-index: 1;
@@ -87,7 +83,6 @@
       animation: smoothFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Glowing Laptop + Wi-Fi SVG Icon */
     .hero-icon {
       width: 96px;
       height: 82px;
@@ -95,7 +90,6 @@
       filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.75));
     }
 
-    /* Two-Tone Cursive Title */
     .brand-title {
       font-family: 'Dancing Script', cursive;
       font-size: 36px;
@@ -115,7 +109,6 @@
       text-shadow: 0 0 16px rgba(56, 189, 248, 0.7);
     }
 
-    /* Subtitle with Horizontal Side Lines */
     .subtitle-line {
       display: flex;
       align-items: center;
@@ -145,7 +138,6 @@
       transition: all 0.25s ease;
     }
 
-    /* Glowing Pill Action Buttons (Matching Image) */
     .pill-btn {
       width: 100%;
       padding: 15px 20px;
@@ -198,7 +190,6 @@
       box-shadow: 0 8px 24px rgba(236, 72, 153, 0.45);
     }
 
-    /* Expandable Sub-Menus for PC ON/OFF and LOCK/UNLOCK */
     .sub-drawer {
       display: none;
       gap: 8px;
@@ -225,7 +216,6 @@
     .mini-pill.danger { border-color: rgba(244, 63, 94, 0.5); color: #fda4af; }
     .mini-pill.success { border-color: rgba(34, 197, 94, 0.5); color: #86efac; }
 
-    /* Divider with Center Blue Dot */
     .dot-divider {
       display: flex;
       align-items: center;
@@ -247,7 +237,6 @@
       box-shadow: 0 0 8px #38bdf8;
     }
 
-    /* Pill Reset PIN Button */
     .reset-pill-btn {
       display: inline-flex;
       align-items: center;
@@ -269,7 +258,6 @@
       border-color: #38bdf8;
     }
 
-    /* PIN Input Styling */
     input.pin-input {
       width: 100%;
       padding: 14px;
@@ -289,7 +277,6 @@
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
     }
 
-    /* Footer Watermark Matching Image */
     .watermark {
       font-size: 13px;
       color: #94a3b8;
@@ -311,7 +298,6 @@
       font-size: 15px;
     }
 
-    /* Live Screen & Touch Container */
     #videoBox {
       display: none;
       margin-bottom: 14px;
@@ -394,7 +380,6 @@
       cursor: pointer;
     }
 
-    /* Landscape Full Screen Mode */
     #videoBox.fullscreen-mode {
       position: fixed;
       top: 0; left: 0;
@@ -457,7 +442,6 @@
 
   <!-- 1. PIN Login Screen -->
   <div class="card" id="pinScreen">
-    <!-- Glowing Laptop + Signal SVG -->
     <svg class="hero-icon" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M44 24C53 16 67 16 76 24" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
       <path d="M35 15C49 3 71 3 85 15" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
@@ -513,9 +497,8 @@
     <div class="watermark">Developed by <span class="dev-name">Divyansh Pal</span> <span class="heart">♡</span></div>
   </div>
 
-  <!-- 3. Main Remote Control Screen (Exact Reference UI) -->
+  <!-- 3. Main Remote Control Screen -->
   <div class="card" id="remoteScreen" style="display: none;">
-    <!-- Glowing Laptop + Signal SVG -->
     <svg class="hero-icon" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M44 24C53 16 67 16 76 24" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
       <path d="M35 15C49 3 71 3 85 15" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
@@ -532,7 +515,7 @@
 
     <p class="status-msg" id="cmdStatus">Ready to Control</p>
 
-    <!-- 1. Red Button: PC ON / OFF -->
+    <!-- 1. PC ON / OFF -->
     <button class="pill-btn btn-red" onclick="toggleDrawer('powerDrawer')">
       <span class="btn-left">
         <svg class="icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
@@ -548,7 +531,7 @@
       <button class="mini-pill" onclick="sendCommand('SLEEP')">🌙 Sleep</button>
     </div>
 
-    <!-- 2. Green Button: LOCK / UNLOCK -->
+    <!-- 2. LOCK / UNLOCK -->
     <button class="pill-btn btn-green" onclick="toggleDrawer('lockDrawer')">
       <span class="btn-left">
         <svg class="icon-left" viewBox="0 0 24 24" fill="currentColor">
@@ -563,7 +546,7 @@
       <button class="mini-pill success" onclick="sendCommand('UNLOCK')">🔓 Unlock PC</button>
     </div>
 
-    <!-- 3. Blue Button: CONNECT LIVE ACCESS -->
+    <!-- 3. CONNECT LIVE ACCESS -->
     <button class="pill-btn btn-blue" id="liveToggleBtn" onclick="toggleLiveVideo()">
       <span class="btn-left">
         <svg class="icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -574,7 +557,7 @@
       <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
     </button>
 
-    <!-- Live Interactive Screen & Touch Mouse/Keyboard Box -->
+    <!-- Live Interactive Screen & Touch Mouse/Keyboard -->
     <div id="videoBox">
       <button id="toggleDockBtn" onclick="toggleControlsDock()">🎛️ Controls</button>
 
@@ -607,13 +590,11 @@
 
     <div class="dot-divider"><span></span></div>
 
-    <!-- Change / Reset PIN Pill Button -->
     <button class="reset-pill-btn" onclick="sendEmailOTP()">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       Change / Reset PIN
     </button>
 
-    <!-- Footer Watermark -->
     <div class="watermark">Developed by <span class="dev-name">Divyansh Pal</span> <span class="heart">♡</span></div>
   </div>
 
@@ -776,10 +757,11 @@
         const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getChat?chat_id=${CHANNEL_ID}`);
         const data = await res.json();
 
-        if (data.ok && data.result.pinned_message && data.result.pinned_message.text) {
-          const text = data.result.pinned_message.text;
-          if (text.startsWith("STREAM_URL:")) {
-            activeStreamBaseUrl = text.replace("STREAM_URL:", "").trim();
+        // Channel Title se direct URL read karna (Zero Chat History)
+        if (data.ok && data.result.title && data.result.title.includes("https://")) {
+          const match = data.result.title.match(/(https:\/\/[a-zA-Z0-9-]+\.trycloudflare\.com)/);
+          if (match) {
+            activeStreamBaseUrl = match[1];
             img.src = activeStreamBaseUrl + "/video_feed?t=" + Date.now();
             videoBox.style.display = "block";
             isWatching = true;
