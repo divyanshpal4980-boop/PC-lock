@@ -10,14 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Poppins', sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
 
     body {
       background-color: #060b19;
@@ -28,36 +23,9 @@
         radial-gradient(circle at 50% 88%, rgba(37, 99, 235, 0.25) 0%, transparent 45%),
         linear-gradient(180deg, rgba(6, 11, 25, 0.55) 0%, rgba(4, 8, 20, 0.85) 100%),
         url('bg.jpg');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      color: #f8fafc;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-      overflow-x: hidden;
-    }
-
-    body::before, body::after {
-      content: "";
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(45px);
-      z-index: 0;
-      pointer-events: none;
-    }
-    body::before {
-      width: 220px; height: 220px;
-      background: rgba(56, 189, 248, 0.18);
-      top: 8%; right: 10%;
-    }
-    body::after {
-      width: 200px; height: 200px;
-      background: rgba(139, 92, 246, 0.18);
-      bottom: 10%; left: 8%;
+      background-size: cover; background-position: center; background-attachment: fixed;
+      color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; padding: 16px; overflow-x: hidden;
     }
 
     @keyframes smoothFadeIn {
@@ -66,521 +34,207 @@
     }
 
     .card {
-      position: relative;
-      z-index: 1;
+      position: relative; z-index: 1;
       background: linear-gradient(165deg, rgba(22, 34, 62, 0.65) 0%, rgba(10, 17, 36, 0.82) 100%);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(148, 197, 255, 0.25);
-      box-shadow:
-        0 25px 60px rgba(0, 0, 0, 0.7),
-        inset 0 1px 1px rgba(255, 255, 255, 0.2);
-      padding: 28px 22px 22px;
-      border-radius: 32px;
-      width: 100%;
-      max-width: 410px;
-      text-align: center;
-      animation: smoothFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+      padding: 28px 22px 22px; border-radius: 32px; width: 100%; max-width: 410px;
+      text-align: center; animation: smoothFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .hero-icon {
-      width: 96px;
-      height: 82px;
-      margin: 0 auto 10px;
-      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.75));
-    }
+    .hero-icon { width: 96px; height: 82px; margin: 0 auto 10px; filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.75)); }
+    .brand-title { font-family: 'Dancing Script', cursive; font-size: 36px; font-weight: 700; line-height: 1.15; margin-bottom: 8px; }
+    .brand-title .white-text { font-family: 'Dancing Script', cursive; color: #fff; }
+    .brand-title .blue-text { font-family: 'Dancing Script', cursive; color: #38bdf8; text-shadow: 0 0 16px rgba(56, 189, 248, 0.7); }
 
-    .brand-title {
-      font-family: 'Dancing Script', cursive;
-      font-size: 36px;
-      font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 8px;
-      letter-spacing: 0.4px;
-    }
-    .brand-title .white-text {
-      font-family: 'Dancing Script', cursive;
-      color: #ffffff;
-      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.25);
-    }
-    .brand-title .blue-text {
-      font-family: 'Dancing Script', cursive;
-      color: #38bdf8;
-      text-shadow: 0 0 16px rgba(56, 189, 248, 0.7);
-    }
+    .subtitle-line { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 22px; }
+    .subtitle-line::before, .subtitle-line::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.45), transparent); }
+    .subtitle-line span { font-size: 12.5px; color: #cbd5e1; white-space: nowrap; }
 
-    .subtitle-line {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-    .subtitle-line::before, .subtitle-line::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.45), transparent);
-    }
-    .subtitle-line span {
-      font-size: 12.5px;
-      color: #cbd5e1;
-      font-weight: 400;
-      letter-spacing: 0.3px;
-      white-space: nowrap;
-    }
-
-    p.status-msg {
-      font-size: 12.5px;
-      color: #38bdf8;
-      margin-bottom: 14px;
-      min-height: 18px;
-      transition: all 0.25s ease;
-    }
+    p.status-msg { font-size: 12.5px; color: #38bdf8; margin-bottom: 14px; min-height: 18px; }
 
     .pill-btn {
-      width: 100%;
-      padding: 15px 20px;
-      border: none;
-      border-radius: 18px;
-      color: #ffffff;
-      font-size: 14.5px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      cursor: pointer;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+      width: 100%; padding: 15px 20px; border: none; border-radius: 18px; color: #fff;
+      font-size: 14.5px; font-weight: 700; letter-spacing: 0.6px; cursor: pointer;
+      margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between;
+      transition: transform 0.18s ease;
     }
-    .pill-btn:active {
-      transform: scale(0.96);
-    }
-    .pill-btn .btn-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .pill-btn svg.icon-left {
-      width: 24px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-    .pill-btn svg.icon-arrow {
-      width: 18px;
-      height: 18px;
-      opacity: 0.9;
-    }
+    .pill-btn:active { transform: scale(0.96); }
+    .pill-btn .btn-left { display: flex; align-items: center; gap: 14px; }
+    .pill-btn svg.icon-arrow { width: 18px; height: 18px; opacity: 0.9; }
 
-    .btn-red {
-      background: linear-gradient(90deg, #e11d48 0%, #f43f5e 100%);
-      box-shadow: 0 8px 24px rgba(244, 63, 94, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.3);
-    }
-    .btn-green {
-      background: linear-gradient(90deg, #10b981 0%, #22c55e 100%);
-      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3);
-    }
-    .btn-blue {
-      background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 50%, #3b82f6 100%);
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.3);
-    }
-    .btn-blue.active {
-      background: linear-gradient(90deg, #be185d 0%, #ec4899 100%);
-      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.45);
-    }
+    .btn-red { background: linear-gradient(90deg, #e11d48 0%, #f43f5e 100%); box-shadow: 0 8px 24px rgba(244, 63, 94, 0.42); }
+    .btn-green { background: linear-gradient(90deg, #10b981 0%, #22c55e 100%); box-shadow: 0 8px 24px rgba(34, 197, 94, 0.4); }
+    .btn-blue { background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 50%, #3b82f6 100%); box-shadow: 0 8px 24px rgba(37, 99, 235, 0.48); }
+    .btn-blue.active { background: linear-gradient(90deg, #be185d 0%, #ec4899 100%); }
 
-    .sub-drawer {
-      display: none;
-      gap: 8px;
-      margin-top: -6px;
-      margin-bottom: 14px;
-      animation: smoothFadeIn 0.25s ease;
-    }
-    .sub-drawer.open {
-      display: flex;
-    }
+    .sub-drawer { display: none; gap: 8px; margin-top: -6px; margin-bottom: 14px; }
+    .sub-drawer.open { display: flex; }
     .mini-pill {
-      flex: 1;
-      padding: 10px 8px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(15, 23, 42, 0.85);
-      color: #f8fafc;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
+      flex: 1; padding: 10px 6px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 23, 42, 0.85); color: #f8fafc; font-size: 11.5px; font-weight: 600; cursor: pointer;
     }
-    .mini-pill:active { transform: scale(0.95); }
     .mini-pill.danger { border-color: rgba(244, 63, 94, 0.5); color: #fda4af; }
     .mini-pill.success { border-color: rgba(34, 197, 94, 0.5); color: #86efac; }
+    .mini-pill.info { border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
 
-    .dot-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 8px 0 16px;
-    }
-    .dot-divider::before, .dot-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: rgba(148, 163, 184, 0.22);
-    }
-    .dot-divider span {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #38bdf8;
-      box-shadow: 0 0 8px #38bdf8;
-    }
+    .dot-divider { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 8px 0 16px; }
+    .dot-divider::before, .dot-divider::after { content: ""; flex: 1; height: 1px; background: rgba(148, 163, 184, 0.22); }
+    .dot-divider span { width: 6px; height: 6px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
 
     .reset-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 22px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      color: #e2e8f0;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      margin-bottom: 16px;
-      transition: all 0.2s ease;
-    }
-    .reset-pill-btn:active {
-      transform: scale(0.96);
-      border-color: #38bdf8;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 22px; border-radius: 999px; background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.3); color: #e2e8f0; font-size: 13px;
+      cursor: pointer; margin-bottom: 16px;
     }
 
     input.pin-input {
-      width: 100%;
-      padding: 14px;
-      border-radius: 16px;
-      border: 1px solid rgba(148, 197, 255, 0.25);
-      background: rgba(9, 14, 28, 0.75);
-      color: #ffffff;
-      margin-bottom: 14px;
-      text-align: center;
-      font-size: 20px;
-      letter-spacing: 6px;
-      outline: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    input.pin-input:focus {
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+      width: 100%; padding: 14px; border-radius: 16px; border: 1px solid rgba(148, 197, 255, 0.25);
+      background: rgba(9, 14, 28, 0.75); color: #fff; margin-bottom: 14px; text-align: center;
+      font-size: 20px; letter-spacing: 6px; outline: none;
     }
 
-    .watermark {
-      font-size: 13px;
-      color: #94a3b8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      user-select: none;
+    .watermark { font-size: 13px; color: #94a3b8; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .watermark .dev-name { font-family: 'Dancing Script', cursive; font-size: 22px; font-weight: 700; color: #38bdf8; }
+
+    #appLockAlert {
+      display: none; margin-bottom: 14px; padding: 12px; border-radius: 16px;
+      background: rgba(244, 63, 94, 0.18); border: 1px solid #f43f5e;
+      animation: smoothFadeIn 0.3s ease;
     }
-    .watermark .dev-name {
-      font-family: 'Dancing Script', cursive;
-      font-size: 22px;
-      font-weight: 700;
-      color: #38bdf8;
-      text-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+
+    #faceBox {
+      display: none; margin-bottom: 14px; background: rgba(5, 10, 24, 0.92);
+      padding: 12px; border-radius: 18px; border: 1px solid rgba(56, 189, 248, 0.4);
     }
-    .watermark .heart {
-      color: #38bdf8;
-      font-size: 15px;
-    }
+    #faceVideo { width: 100%; border-radius: 12px; transform: scaleX(-1); background: #000; margin-bottom: 8px; }
+    #faceStatus { font-size: 12px; color: #38bdf8; margin-bottom: 8px; min-height: 16px; }
 
     #videoBox {
-      display: none;
-      margin-bottom: 14px;
-      background: rgba(5, 10, 24, 0.88);
-      padding: 8px;
-      border-radius: 18px;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      animation: smoothFadeIn 0.35s ease;
+      display: none; margin-bottom: 14px; background: rgba(5, 10, 24, 0.88);
+      padding: 8px; border-radius: 18px; border: 1px solid rgba(56, 189, 248, 0.3);
     }
-    #touchWrapper {
-      position: relative;
-      width: 100%;
-      background: #000;
-      border-radius: 12px;
-      overflow: hidden;
-      touch-action: manipulation;
-    }
-    #liveStreamImg {
-      width: 100%;
-      display: block;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-    #tapDot {
-      position: absolute;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: rgba(56, 189, 248, 0.75);
-      border: 2px solid white;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      display: none;
-    }
+    #touchWrapper { position: relative; width: 100%; background: #000; border-radius: 12px; overflow: hidden; }
+    #liveStreamImg { width: 100%; display: block; }
 
-    .control-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .btn-tool {
-      background: rgba(30, 41, 59, 0.9);
-      color: #f8fafc;
-      padding: 8px 4px;
-      font-size: 11.5px;
-      font-weight: 500;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      cursor: pointer;
-    }
-    .btn-tool.selected {
-      background: #38bdf8;
-      color: #060b19;
-      font-weight: 700;
-    }
-    .type-bar {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .type-bar input {
-      flex: 1;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: rgba(15, 23, 42, 0.85);
-      color: white;
-      font-size: 12.5px;
-      outline: none;
-    }
-    .type-bar button {
-      padding: 9px 14px;
-      border-radius: 10px;
-      border: none;
-      background: #22c55e;
-      color: white;
-      font-weight: 600;
-      font-size: 12.5px;
-      cursor: pointer;
-    }
+    .control-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+    .btn-tool { background: rgba(30, 41, 59, 0.9); color: #f8fafc; padding: 8px 4px; font-size: 11.5px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); cursor: pointer; }
+    .btn-tool.selected { background: #38bdf8; color: #060b19; font-weight: 700; }
+    .type-bar { display: flex; gap: 6px; margin-top: 8px; }
+    .type-bar input { flex: 1; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(15, 23, 42, 0.85); color: white; font-size: 12.5px; outline: none; }
+    .type-bar button { padding: 9px 14px; border-radius: 10px; border: none; background: #22c55e; color: white; font-weight: 600; cursor: pointer; }
 
-    #videoBox.fullscreen-mode {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100vw; height: 100vh;
-      margin: 0; padding: 0;
-      border-radius: 0; border: none;
-      z-index: 9999;
-      background: #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    #videoBox.fullscreen-mode #touchWrapper {
-      width: 100vw; height: 100vh;
-      border-radius: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    #videoBox.fullscreen-mode #liveStreamImg {
-      width: 100vw; height: 100vh;
-      object-fit: contain;
-    }
-    #videoBox.fullscreen-mode .controls-dock {
-      position: fixed;
-      bottom: 8px; left: 50%;
-      transform: translateX(-50%);
-      width: 94vw; max-width: 680px;
-      background: rgba(15, 23, 42, 0.82);
-      backdrop-filter: blur(8px);
-      padding: 6px 10px;
-      border-radius: 14px;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      z-index: 10000;
-      transition: opacity 0.25s ease;
-    }
-    #videoBox.fullscreen-mode .controls-dock.hidden-dock {
-      opacity: 0;
-      pointer-events: none;
-    }
-    #toggleDockBtn {
-      display: none;
-      position: fixed;
-      top: 10px; right: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.85);
-      color: #38bdf8;
-      border: 1px solid #475569;
-      z-index: 10001;
-      cursor: pointer;
-    }
-    #videoBox.fullscreen-mode #toggleDockBtn {
-      display: block;
-    }
+    #videoBox.fullscreen-mode { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; margin: 0; padding: 0; border-radius: 0; z-index: 9999; background: #000; display: flex; align-items: center; justify-content: center; }
+    #videoBox.fullscreen-mode #touchWrapper { width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+    #videoBox.fullscreen-mode #liveStreamImg { width: 100vw; height: 100vh; object-fit: contain; }
+    #videoBox.fullscreen-mode .controls-dock { position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%); width: 94vw; max-width: 680px; background: rgba(15, 23, 42, 0.82); padding: 6px 10px; border-radius: 14px; z-index: 10000; }
+    #videoBox.fullscreen-mode .controls-dock.hidden-dock { opacity: 0; pointer-events: none; }
+    #toggleDockBtn { display: none; position: fixed; top: 10px; right: 10px; padding: 8px 12px; font-size: 12px; border-radius: 10px; background: rgba(15, 23, 42, 0.85); color: #38bdf8; z-index: 10001; }
+    #videoBox.fullscreen-mode #toggleDockBtn { display: block; }
   </style>
 </head>
 <body>
 
   <!-- 1. PIN Login Screen -->
   <div class="card" id="pinScreen">
-    <svg class="hero-icon" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M44 24C53 16 67 16 76 24" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
-      <path d="M35 15C49 3 71 3 85 15" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
-      <rect x="26" y="34" width="68" height="44" rx="6" stroke="#e0f2fe" stroke-width="4" fill="rgba(56,189,248,0.1)"/>
-      <path d="M60 44V54" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round"/>
-      <path d="M51 48.5C48.5 51 47 54.3 47 58C47 65.2 52.8 71 60 71C67.2 71 73 65.2 73 58C73 54.3 71.5 51 69 48.5" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round"/>
-      <path d="M16 80H104L98 88H22L16 80Z" fill="#e0f2fe"/>
-    </svg>
-
-    <div class="brand-title">
-      <span class="white-text">Laptop</span> <span class="blue-text">Remote Access</span>
-    </div>
+    <svg class="hero-icon" viewBox="0 0 120 100" fill="none"><path d="M44 24C53 16 67 16 76 24" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/><path d="M35 15C49 3 71 3 85 15" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/><rect x="26" y="34" width="68" height="44" rx="6" stroke="#e0f2fe" stroke-width="4" fill="rgba(56,189,248,0.1)"/><path d="M60 44V54" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/><path d="M51 48.5C48.5 51 47 54.3 47 58C47 65.2 52.8 71 60 71C67.2 71 73 65.2 73 58C73 54.3 71.5 51 69 48.5" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/><path d="M16 80H104L98 88H22L16 80Z" fill="#e0f2fe"/></svg>
+    <div class="brand-title"><span class="white-text">Laptop</span> <span class="blue-text">Remote Access</span></div>
     <div class="subtitle-line"><span>Security PIN Verification</span></div>
-
     <p class="status-msg" id="status">Apna 4-digit PIN dalein</p>
     <input type="password" class="pin-input" id="pinInput" maxlength="4" placeholder="••••" inputmode="numeric">
-
-    <button class="pill-btn btn-green" onclick="checkPin()">
-      <span class="btn-left">
-        <svg class="icon-left" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 5a3 3 0 1 1 6 0v3H9V7zm3 7a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>
-        OPEN REMOTE
-      </span>
-      <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-    </button>
-
+    <button class="pill-btn btn-green" onclick="checkPin()"><span class="btn-left">OPEN REMOTE</span></button>
     <div class="dot-divider"><span></span></div>
-
-    <button class="reset-pill-btn" onclick="sendEmailOTP()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      Forgot PIN?
-    </button>
-
-    <div class="watermark">Developed by <span class="dev-name">Divyansh Pal</span> <span class="heart">♡</span></div>
+    <button class="reset-pill-btn" onclick="sendEmailOTP()">Forgot PIN?</button>
+    <div class="watermark">Developed by <span class="dev-name">Divyansh Pal</span> ♡</div>
   </div>
 
-  <!-- 2. OTP & New PIN Reset Screen -->
+  <!-- 2. OTP Reset Screen -->
   <div class="card" id="resetScreen" style="display: none;">
-    <div class="brand-title">
-      <span class="white-text">Reset</span> <span class="blue-text">Security PIN</span>
-    </div>
+    <div class="brand-title"><span class="white-text">Reset</span> <span class="blue-text">Security PIN</span></div>
     <div class="subtitle-line"><span>Email OTP Verification</span></div>
-
     <p class="status-msg" id="resetStatus">Registered email par bheja gaya OTP dalein</p>
     <input type="text" class="pin-input" id="otpInput" maxlength="6" placeholder="6-Digit OTP" inputmode="numeric">
     <input type="password" class="pin-input" id="newPinInput" maxlength="4" placeholder="Naya 4-Digit PIN" inputmode="numeric">
-
-    <button class="pill-btn btn-blue" onclick="verifyAndSavePin()">
-      <span class="btn-left">SAVE NEW PIN</span>
-      <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-    </button>
-
+    <button class="pill-btn btn-blue" onclick="verifyAndSavePin()"><span class="btn-left">SAVE NEW PIN</span></button>
     <button class="reset-pill-btn" onclick="showScreen('pinScreen')">← Back to Login</button>
-    <div class="watermark">Developed by <span class="dev-name">Divyansh Pal</span> <span class="heart">♡</span></div>
+    <div class="watermark">Developed by <span class="dev-name">Divyansh Pal</span> ♡</div>
   </div>
 
   <!-- 3. Main Remote Control Screen -->
   <div class="card" id="remoteScreen" style="display: none;">
-    <svg class="hero-icon" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M44 24C53 16 67 16 76 24" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
-      <path d="M35 15C49 3 71 3 85 15" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
-      <rect x="26" y="34" width="68" height="44" rx="6" stroke="#e0f2fe" stroke-width="4" fill="rgba(56,189,248,0.1)"/>
-      <path d="M60 44V54" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round"/>
-      <path d="M51 48.5C48.5 51 47 54.3 47 58C47 65.2 52.8 71 60 71C67.2 71 73 65.2 73 58C73 54.3 71.5 51 69 48.5" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round"/>
-      <path d="M16 80H104L98 88H22L16 80Z" fill="#e0f2fe"/>
-    </svg>
-
-    <div class="brand-title">
-      <span class="white-text">Laptop</span> <span class="blue-text">Remote Access</span>
-    </div>
+    <svg class="hero-icon" viewBox="0 0 120 100" fill="none"><path d="M44 24C53 16 67 16 76 24" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/><path d="M35 15C49 3 71 3 85 15" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/><rect x="26" y="34" width="68" height="44" rx="6" stroke="#e0f2fe" stroke-width="4" fill="rgba(56,189,248,0.1)"/><path d="M60 44V54" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/><path d="M51 48.5C48.5 51 47 54.3 47 58C47 65.2 52.8 71 60 71C67.2 71 73 65.2 73 58C73 54.3 71.5 51 69 48.5" stroke="#fff" stroke-width="3.8" stroke-linecap="round"/><path d="M16 80H104L98 88H22L16 80Z" fill="#e0f2fe"/></svg>
+    <div class="brand-title"><span class="white-text">Laptop</span> <span class="blue-text">Remote Access</span></div>
     <div class="subtitle-line"><span>Control Your PC From Anywhere</span></div>
-
     <p class="status-msg" id="cmdStatus">Ready to Control</p>
+
+    <!-- Automatic Lock Alert Banner -->
+    <div id="appLockAlert">
+      <p style="font-size:13px; color:#fda4af; margin-bottom:8px; font-weight:600;">Laptop ON & Locked hai!</p>
+      <button class="pill-btn btn-blue" style="margin-bottom:0; padding:11px 16px;" onclick="openFaceUnlock()">
+        <span class="btn-left">Face Unlock Se Kholen</span>
+      </button>
+    </div>
 
     <!-- 1. PC ON / OFF -->
     <button class="pill-btn btn-red" onclick="toggleDrawer('powerDrawer')">
-      <span class="btn-left">
-        <svg class="icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-          <path d="M12 2v10"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/>
-        </svg>
-        PC ON / OFF
-      </span>
-      <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      <span class="btn-left">PC ON / OFF</span>
+      <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
     </button>
     <div class="sub-drawer" id="powerDrawer">
-      <button class="mini-pill danger" onclick="sendCommand('SHUTDOWN')">⏻ Shutdown</button>
-      <button class="mini-pill" onclick="sendCommand('RESTART')">🔄 Restart</button>
-      <button class="mini-pill" onclick="sendCommand('SLEEP')">🌙 Sleep</button>
+      <button class="mini-pill danger" onclick="sendCommand('SHUTDOWN')">Shutdown</button>
+      <button class="mini-pill" onclick="sendCommand('RESTART')">Restart</button>
+      <button class="mini-pill" onclick="sendCommand('SLEEP')">Sleep</button>
     </div>
 
     <!-- 2. LOCK / UNLOCK -->
     <button class="pill-btn btn-green" onclick="toggleDrawer('lockDrawer')">
-      <span class="btn-left">
-        <svg class="icon-left" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 5a3 3 0 1 1 6 0v3H9V7zm3 7a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/>
-        </svg>
-        LOCK / UNLOCK
-      </span>
-      <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      <span class="btn-left">LOCK / UNLOCK</span>
+      <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
     </button>
     <div class="sub-drawer" id="lockDrawer">
-      <button class="mini-pill danger" onclick="sendCommand('LOCK')">🔒 Lock PC</button>
-      <button class="mini-pill success" onclick="sendCommand('UNLOCK')">🔓 Unlock PC</button>
+      <button class="mini-pill danger" onclick="sendCommand('LOCK')">Lock</button>
+      <button class="mini-pill success" onclick="sendCommand('UNLOCK')">Unlock</button>
+      <button class="mini-pill info" onclick="openFaceUnlock()">Face Unlock</button>
+    </div>
+
+    <!-- Face Unlock Camera Box -->
+    <div id="faceBox">
+      <p id="faceStatus">Camera ready ho raha hai...</p>
+      <video id="faceVideo" autoplay muted playsinline></video>
+      <div style="display:flex; gap:6px;">
+        <button class="mini-pill info" id="saveFaceBtn" onclick="registerFace()" style="display:none;">Save Face</button>
+        <button class="mini-pill" onclick="resetFace()">Reset Face</button>
+        <button class="mini-pill danger" onclick="closeFaceUnlock()">Close</button>
+      </div>
     </div>
 
     <!-- 3. CONNECT LIVE ACCESS -->
     <button class="pill-btn btn-blue" id="liveToggleBtn" onclick="toggleLiveVideo()">
-      <span class="btn-left">
-        <svg class="icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
-        </svg>
-        <span id="liveBtnLabel">CONNECT LIVE ACCESS</span>
-      </span>
-      <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      <span class="btn-left"><span id="liveBtnLabel">CONNECT LIVE ACCESS</span></span>
+      <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
     </button>
 
-    <!-- Live Interactive Screen & Touch Mouse/Keyboard -->
+    <!-- Live Screen Box -->
     <div id="videoBox">
-      <button id="toggleDockBtn" onclick="toggleControlsDock()">🎛️ Controls</button>
-
+      <button id="toggleDockBtn" onclick="toggleControlsDock()">Controls</button>
       <div id="touchWrapper" onclick="handleScreenTap(event)">
         <img id="liveStreamImg" src="" alt="Live PC Screen">
-        <div id="tapDot"></div>
       </div>
-
       <div class="controls-dock" id="controlsDock">
         <div class="control-grid">
-          <button class="btn-tool selected" id="modeClick" onclick="setClickMode('click')">👆 Click</button>
-          <button class="btn-tool" id="modeDouble" onclick="setClickMode('double_click')">✌️ 2x Click</button>
-          <button class="btn-tool" id="modeRight" onclick="setClickMode('right_click')">🖱️ Right</button>
-          <button class="btn-tool" id="fullScreenBtn" onclick="toggleFullScreen()">⛶ Landscape</button>
+          <button class="btn-tool selected" id="modeClick" onclick="setClickMode('click')">Click</button>
+          <button class="btn-tool" id="modeDouble" onclick="setClickMode('double_click')">2x Click</button>
+          <button class="btn-tool" id="modeRight" onclick="setClickMode('right_click')">Right</button>
+          <button class="btn-tool" id="fullScreenBtn" onclick="toggleFullScreen()">Landscape</button>
         </div>
-
         <div class="control-grid">
-          <button class="btn-tool" onclick="sendControl({action:'scroll', amount: 300})">⬆️ Up</button>
-          <button class="btn-tool" onclick="sendControl({action:'scroll', amount: -300})">⬇️ Down</button>
-          <button class="btn-tool" onclick="sendControl({action:'key', key:'backspace'})">⌫ Back</button>
-          <button class="btn-tool" onclick="sendControl({action:'key', key:'enter'})">⏎ Enter</button>
+          <button class="btn-tool" onclick="sendControl({action:'scroll', amount: 300})">Up</button>
+          <button class="btn-tool" onclick="sendControl({action:'scroll', amount: -300})">Down</button>
+          <button class="btn-tool" onclick="sendControl({action:'key', key:'backspace'})">Back</button>
+          <button class="btn-tool" onclick="sendControl({action:'key', key:'enter'})">Enter</button>
         </div>
-
         <div class="type-bar">
           <input type="text" id="typeInput" placeholder="Laptop par type karein...">
           <button onclick="sendTypedText()">Send</button>
@@ -589,18 +243,14 @@
     </div>
 
     <div class="dot-divider"><span></span></div>
-
-    <button class="reset-pill-btn" onclick="sendEmailOTP()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      Change / Reset PIN
-    </button>
-
-    <div class="watermark">Developed by <span class="dev-name">Divyansh Pal</span> <span class="heart">♡</span></div>
+    <button class="reset-pill-btn" onclick="sendEmailOTP()">Change / Reset PIN</button>
+    <div class="watermark">Developed by <span class="dev-name">Divyansh Pal</span> ♡</div>
   </div>
 
   <script>
     const BOT_TOKEN = "8752444575:AAGVRR_RAC9zURnUKFKkasBW5OOpHCfI5TE";
     const CHANNEL_ID = "-1005833246118";
+    const MODEL_URL = "https://justadudewhohacks.github.io/face-api.js/models";
 
     const REGISTERED_EMAIL = "divyanshpal4980@gmail.com";
     const EMAILJS_PUBLIC_KEY = "BYLSyfQn7XJDdU7u4";
@@ -608,125 +258,180 @@
     const EMAILJS_TEMPLATE_ID = "template_d6phz7d";
 
     emailjs.init(EMAILJS_PUBLIC_KEY);
-    let generatedOTP = null;
-    let isWatching = false;
-    let isFullScreen = false;
-    let activeStreamBaseUrl = "";
-    let clickMode = "click";
+    let generatedOTP = null, isWatching = false, isFullScreen = false;
+    let activeStreamBaseUrl = "", clickMode = "click";
+    let faceStream = null, faceInterval = null, modelsLoaded = false;
+    let lastKnownLockState = "";
 
-    function toggleDrawer(drawerId) {
-      const el = document.getElementById(drawerId);
-      const isOpen = el.classList.contains("open");
+    function toggleDrawer(id) {
+      const el = document.getElementById(id);
+      const open = el.classList.contains("open");
       document.getElementById("powerDrawer").classList.remove("open");
       document.getElementById("lockDrawer").classList.remove("open");
-      if (!isOpen) el.classList.add("open");
+      if (!open) el.classList.add("open");
     }
 
-    function maskEmail(email) {
-      const [user, domain] = email.split("@");
-      return domain ? user.slice(0, 2) + "***@" + domain : email;
-    }
-
-    function getSavedPin() {
-      return localStorage.getItem("pc_remote_pin") || "1234";
-    }
-
-    function showScreen(screenId) {
-      document.getElementById("pinScreen").style.display = "none";
-      document.getElementById("resetScreen").style.display = "none";
-      document.getElementById("remoteScreen").style.display = "none";
-      document.getElementById(screenId).style.display = "block";
+    function showScreen(id) {
+      ["pinScreen", "resetScreen", "remoteScreen"].forEach(s => document.getElementById(s).style.display = "none");
+      document.getElementById(id).style.display = "block";
     }
 
     function checkPin() {
       const entered = document.getElementById("pinInput").value;
-      const statusEl = document.getElementById("status");
-      if (entered === getSavedPin()) {
+      if (entered === (localStorage.getItem("pc_remote_pin") || "1234")) {
         document.getElementById("pinInput").value = "";
         showScreen("remoteScreen");
+        pollLaptopLockStatus();
       } else {
-        statusEl.innerText = "Galat PIN! Dobara try karein.";
-        statusEl.style.color = "#f43f5e";
+        document.getElementById("status").innerText = "Galat PIN! Dobara try karein.";
+        document.getElementById("status").style.color = "#f43f5e";
       }
     }
 
-    async function sendEmailOTP() {
-      const statusEl = document.getElementById("status");
-      const cmdStatusEl = document.getElementById("cmdStatus");
-      statusEl.innerText = "Registered email par OTP bheja ja raha hai...";
-      statusEl.style.color = "#facc15";
-      if (cmdStatusEl) {
-        cmdStatusEl.innerText = "Registered email par OTP bheja ja raha hai...";
-        cmdStatusEl.style.color = "#facc15";
-      }
+    async function pollLaptopLockStatus() {
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getChat?chat_id=${CHANNEL_ID}`);
+        const data = await res.json();
+        if (!data.ok) return;
+        const desc = (data.result.description || "").trim().toUpperCase();
+        const alertBox = document.getElementById("appLockAlert");
+        const statusEl = document.getElementById("cmdStatus");
 
-      generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+        if (desc === "LOCK") {
+          alertBox.style.display = "block";
+          if (lastKnownLockState !== "LOCK") {
+            lastKnownLockState = "LOCK";
+            statusEl.innerText = "Laptop Locked hai (Face Unlock karein)";
+            statusEl.style.color = "#f43f5e";
+          }
+        } else if (desc === "UNLOCK") {
+          alertBox.style.display = "none";
+          if (lastKnownLockState === "LOCK") {
+            lastKnownLockState = "UNLOCK";
+            statusEl.innerText = "Laptop Unlocked!";
+            statusEl.style.color = "#22c55e";
+          }
+        }
+      } catch (e) {}
+    }
+    setInterval(pollLaptopLockStatus, 2500);
+
+    async function openFaceUnlock() {
+      const box = document.getElementById("faceBox");
+      const status = document.getElementById("faceStatus");
+      const video = document.getElementById("faceVideo");
+      const saveBtn = document.getElementById("saveFaceBtn");
+      box.style.display = "block";
+      status.innerText = "Face models load ho rahe hain...";
 
       try {
-        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-          to_email: REGISTERED_EMAIL,
-          otp_code: generatedOTP
-        });
-        document.getElementById("otpInput").value = "";
-        document.getElementById("newPinInput").value = "";
-        document.getElementById("resetStatus").innerText = `OTP bhej diya gaya hai: ${maskEmail(REGISTERED_EMAIL)}`;
-        document.getElementById("resetStatus").style.color = "#38bdf8";
+        if (!modelsLoaded) {
+          await Promise.all([
+            faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+            faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+            faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
+          ]);
+          modelsLoaded = true;
+        }
+        faceStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+        video.srcObject = faceStream;
+
+        const saved = localStorage.getItem("my_face_descriptor");
+        if (!saved) {
+          status.innerText = "Pehli baar hai: Face camera mein rakh kar Save Face dabayein.";
+          saveBtn.style.display = "inline-block";
+        } else {
+          saveBtn.style.display = "none";
+          status.innerText = "Face scan ho raha hai...";
+          startFaceMatch(new Float32Array(JSON.parse(saved)));
+        }
+      } catch (e) {
+        status.innerText = "Camera permission Allow karein!";
+      }
+    }
+
+    async function registerFace() {
+      const status = document.getElementById("faceStatus");
+      const video = document.getElementById("faceVideo");
+      status.innerText = "Face save ho raha hai...";
+      const det = await faceapi.detectSingleFace(video, new faceapi.TinyFaceDetectorOptions())
+        .withFaceLandmarks().withFaceDescriptor();
+      if (!det) { status.innerText = "Face saaf nahi dikha, dubara try karein."; return; }
+      localStorage.setItem("my_face_descriptor", JSON.stringify(Array.from(det.descriptor)));
+      document.getElementById("saveFaceBtn").style.display = "none";
+      status.innerText = "Face save ho gaya! Ab scan ho raha hai...";
+      startFaceMatch(det.descriptor);
+    }
+
+    function startFaceMatch(savedDesc) {
+      const video = document.getElementById("faceVideo");
+      const status = document.getElementById("faceStatus");
+      clearInterval(faceInterval);
+      faceInterval = setInterval(async () => {
+        const det = await faceapi.detectSingleFace(video, new faceapi.TinyFaceDetectorOptions())
+          .withFaceLandmarks().withFaceDescriptor();
+        if (det && faceapi.euclideanDistance(det.descriptor, savedDesc) < 0.48) {
+          status.innerText = "Face Match! Laptop Unlock ho raha hai...";
+          status.style.color = "#22c55e";
+          await sendCommand("UNLOCK");
+          setTimeout(closeFaceUnlock, 1500);
+        }
+      }, 650);
+    }
+
+    function resetFace() {
+      localStorage.removeItem("my_face_descriptor");
+      clearInterval(faceInterval);
+      document.getElementById("saveFaceBtn").style.display = "inline-block";
+      document.getElementById("faceStatus").innerText = "Purana face hata diya. Naya face Save karein.";
+    }
+
+    function closeFaceUnlock() {
+      clearInterval(faceInterval);
+      if (faceStream) {
+        faceStream.getTracks().forEach(t => t.stop());
+        faceStream = null;
+      }
+      document.getElementById("faceBox").style.display = "none";
+    }
+
+    async function sendEmailOTP() {
+      generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+      try {
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { to_email: REGISTERED_EMAIL, otp_code: generatedOTP });
+        document.getElementById("resetStatus").innerText = "OTP email par bhej diya gaya hai!";
         showScreen("resetScreen");
       } catch (err) {
-        const errMsg = "Email Error: " + (err.text || "Template settings check karein");
-        statusEl.innerText = errMsg;
-        statusEl.style.color = "#f43f5e";
-        if (cmdStatusEl) {
-          cmdStatusEl.innerText = errMsg;
-          cmdStatusEl.style.color = "#f43f5e";
-        }
+        document.getElementById("status").innerText = "Email Error!";
       }
     }
 
     function verifyAndSavePin() {
-      const enteredOtp = document.getElementById("otpInput").value.trim();
+      const otp = document.getElementById("otpInput").value.trim();
       const newPin = document.getElementById("newPinInput").value.trim();
-      const resetStatus = document.getElementById("resetStatus");
-
-      if (!generatedOTP || enteredOtp !== generatedOTP) {
-        resetStatus.innerText = "Galat OTP! Apna registered email check karein.";
-        resetStatus.style.color = "#f43f5e";
+      if (otp !== generatedOTP || !/^\d{4}$/.test(newPin)) {
+        document.getElementById("resetStatus").innerText = "Sahi OTP aur 4-digit PIN dalein!";
         return;
       }
-      if (!/^\d{4}$/.test(newPin)) {
-        resetStatus.innerText = "Naya PIN sirf 4 digits ka hona chahiye!";
-        resetStatus.style.color = "#f43f5e";
-        return;
-      }
-
       localStorage.setItem("pc_remote_pin", newPin);
       generatedOTP = null;
-      document.getElementById("status").innerText = "PIN badal gaya! Ab naye PIN se login karein.";
-      document.getElementById("status").style.color = "#22c55e";
       showScreen("pinScreen");
     }
 
     async function sendCommand(mode) {
       const statusEl = document.getElementById("cmdStatus");
       statusEl.innerText = `${mode} command bheja ja raha hai...`;
-      statusEl.style.color = "#facc15";
-
       try {
-        const descUrl = `https://api.telegram.org/bot${BOT_TOKEN}/setChatDescription?chat_id=${CHANNEL_ID}&description=${mode}`;
-        const res = await fetch(descUrl);
+        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/setChatDescription?chat_id=${CHANNEL_ID}&description=${mode}`);
         const data = await res.json();
-        const alreadySet = !data.ok && data.description && data.description.includes("not modified");
-
-        if (data.ok || alreadySet) {
+        if (data.ok || (data.description && data.description.includes("not modified"))) {
           statusEl.innerText = `${mode} Sent! (2 sec mein apply hoga)`;
-          statusEl.style.color = (mode === 'UNLOCK') ? "#22c55e" : "#f43f5e";
+          statusEl.style.color = mode === 'UNLOCK' ? "#22c55e" : "#f43f5e";
         } else {
           statusEl.innerText = "Telegram Error: " + data.description;
-          statusEl.style.color = "#f43f5e";
         }
-      } catch (err) {
+      } catch (e) {
         statusEl.innerText = "Internet connection check karein!";
-        statusEl.style.color = "#f43f5e";
       }
     }
 
@@ -739,168 +444,78 @@
 
       if (isWatching) {
         if (isFullScreen) await toggleFullScreen();
-        isWatching = false;
-        activeStreamBaseUrl = "";
-        img.src = "";
-        videoBox.style.display = "none";
-        label.innerText = "CONNECT LIVE ACCESS";
-        btn.classList.remove("active");
-        statusEl.innerText = "Live access band kar diya gaya.";
-        statusEl.style.color = "#38bdf8";
+        isWatching = false; activeStreamBaseUrl = ""; img.src = "";
+        videoBox.style.display = "none"; label.innerText = "CONNECT LIVE ACCESS";
+        btn.classList.remove("active"); statusEl.innerText = "Live access band.";
         return;
       }
 
       statusEl.innerText = "Laptop se connect ho raha hai...";
-      statusEl.style.color = "#facc15";
-
       try {
         const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getChat?chat_id=${CHANNEL_ID}`);
         const data = await res.json();
-
-        // Channel Title se direct URL read karna (Zero Chat History)
         if (data.ok && data.result.title && data.result.title.includes("https://")) {
           const match = data.result.title.match(/(https:\/\/[a-zA-Z0-9-]+\.trycloudflare\.com)/);
           if (match) {
             activeStreamBaseUrl = match[1];
             img.src = activeStreamBaseUrl + "/video_feed?t=" + Date.now();
-            videoBox.style.display = "block";
-            isWatching = true;
-            label.innerText = "DISCONNECT LIVE ACCESS";
-            btn.classList.add("active");
+            videoBox.style.display = "block"; isWatching = true;
+            label.innerText = "DISCONNECT LIVE ACCESS"; btn.classList.add("active");
             statusEl.innerText = "Connected: Screen par tap karke control karein";
             statusEl.style.color = "#22c55e";
             return;
           }
         }
         statusEl.innerText = "Laptop script chalu karein (Stream URL nahi mila)!";
-        statusEl.style.color = "#f43f5e";
       } catch (e) {
-        statusEl.innerText = "Connection error! Internet check karein.";
-        statusEl.style.color = "#f43f5e";
+        statusEl.innerText = "Connection error!";
       }
     }
 
     function setClickMode(mode) {
       clickMode = mode;
-      document.getElementById("modeClick").classList.toggle("selected", mode === "click");
-      document.getElementById("modeDouble").classList.toggle("selected", mode === "double_click");
-      document.getElementById("modeRight").classList.toggle("selected", mode === "right_click");
+      ["modeClick", "modeDouble", "modeRight"].forEach(id => document.getElementById(id).classList.remove("selected"));
+      document.getElementById(mode === "click" ? "modeClick" : mode === "double_click" ? "modeDouble" : "modeRight").classList.add("selected");
     }
 
     function handleScreenTap(event) {
       if (!activeStreamBaseUrl) return;
       const img = document.getElementById("liveStreamImg");
       const rect = img.getBoundingClientRect();
-
       const natRatio = (img.naturalWidth || 16) / (img.naturalHeight || 9);
       const boxRatio = rect.width / rect.height;
-
-      let renderW = rect.width;
-      let renderH = rect.height;
-      let offsetX = 0;
-      let offsetY = 0;
-
-      if (boxRatio > natRatio) {
-        renderW = rect.height * natRatio;
-        offsetX = (rect.width - renderW) / 2;
-      } else {
-        renderH = rect.width / natRatio;
-        offsetY = (rect.height - renderH) / 2;
-      }
-
-      const tapX = event.clientX - rect.left - offsetX;
-      const tapY = event.clientY - rect.top - offsetY;
-
+      let renderW = rect.width, renderH = rect.height, offsetX = 0, offsetY = 0;
+      if (boxRatio > natRatio) { renderW = rect.height * natRatio; offsetX = (rect.width - renderW) / 2; }
+      else { renderH = rect.width / natRatio; offsetY = (rect.height - renderH) / 2; }
+      const tapX = event.clientX - rect.left - offsetX, tapY = event.clientY - rect.top - offsetY;
       if (tapX < 0 || tapY < 0 || tapX > renderW || tapY > renderH) return;
-
-      const normX = tapX / renderW;
-      const normY = tapY / renderH;
-
-      const wrapperRect = document.getElementById("touchWrapper").getBoundingClientRect();
-      const dot = document.getElementById("tapDot");
-      dot.style.left = (event.clientX - wrapperRect.left) + "px";
-      dot.style.top = (event.clientY - wrapperRect.top) + "px";
-      dot.style.display = "block";
-      setTimeout(() => { dot.style.display = "none"; }, 300);
-
-      sendControl({
-        action: clickMode,
-        x: normX,
-        y: normY
-      });
+      sendControl({ action: clickMode, x: tapX / renderW, y: tapY / renderH });
     }
 
     function sendTypedText() {
-      const input = document.getElementById("typeInput");
-      const text = input.value;
-      if (!text) return;
-      sendControl({ action: "type", text: text });
-      input.value = "";
+      const inp = document.getElementById("typeInput");
+      if (inp.value) { sendControl({ action: "type", text: inp.value }); inp.value = ""; }
     }
 
     async function sendControl(payload) {
       if (!activeStreamBaseUrl) return;
-      try {
-        await fetch(activeStreamBaseUrl + "/control", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-      } catch (e) {}
+      try { await fetch(activeStreamBaseUrl + "/control", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); } catch (e) {}
     }
 
-    function toggleControlsDock() {
-      document.getElementById("controlsDock").classList.toggle("hidden-dock");
-    }
+    function toggleControlsDock() { document.getElementById("controlsDock").classList.toggle("hidden-dock"); }
 
     async function toggleFullScreen() {
       const videoBox = document.getElementById("videoBox");
-      const fsBtn = document.getElementById("fullScreenBtn");
-
       isFullScreen = !isFullScreen;
-      if (isFullScreen) {
-        videoBox.classList.add("fullscreen-mode");
-        fsBtn.innerText = "✕ Exit";
-        try {
-          if (videoBox.requestFullscreen) {
-            await videoBox.requestFullscreen();
-          }
-          if (screen.orientation && screen.orientation.lock) {
-            await screen.orientation.lock("landscape");
-          }
-        } catch (e) {}
-      } else {
-        videoBox.classList.remove("fullscreen-mode");
-        document.getElementById("controlsDock").classList.remove("hidden-dock");
-        fsBtn.innerText = "⛶ Landscape";
-        try {
-          if (screen.orientation && screen.orientation.unlock) {
-            screen.orientation.unlock();
-          }
-          if (document.fullscreenElement && document.exitFullscreen) {
-            await document.exitFullscreen();
-          }
-        } catch (e) {}
-      }
+      videoBox.classList.toggle("fullscreen-mode", isFullScreen);
+      document.getElementById("fullScreenBtn").innerText = isFullScreen ? "Exit" : "Landscape";
+      try {
+        if (isFullScreen) { await videoBox.requestFullscreen?.(); await screen.orientation?.lock?.("landscape"); }
+        else { screen.orientation?.unlock?.(); if (document.fullscreenElement) await document.exitFullscreen?.(); }
+      } catch (e) {}
     }
 
-    document.addEventListener("fullscreenchange", () => {
-      if (!document.fullscreenElement && isFullScreen) {
-        isFullScreen = false;
-        document.getElementById("videoBox").classList.remove("fullscreen-mode");
-        document.getElementById("controlsDock").classList.remove("hidden-dock");
-        document.getElementById("fullScreenBtn").innerText = "⛶ Landscape";
-        try {
-          if (screen.orientation && screen.orientation.unlock) {
-            screen.orientation.unlock();
-          }
-        } catch (e) {}
-      }
-    });
-
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
-    }
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); }
   </script>
 </body>
 </html>
