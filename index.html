@@ -122,6 +122,39 @@
     #faceVideo { display: none; }
     #faceStatus { font-size: 12.5px; color: #38bdf8; margin-bottom: 6px; min-height: 18px; }
 
+    /* Full-Screen Face Unlock Overlay (Triggered from Notification ?mode=face) */
+    #fullFaceOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    #fullFaceOverlay.active { display: flex; }
+    #fullFaceOverlay .scanner-ring {
+      width: 240px;
+      height: 240px;
+      border-width: 4px;
+      margin: 20px auto;
+      box-shadow: 0 0 36px rgba(56, 189, 248, 0.55);
+    }
+    #fullFaceOverlay .scanner-ring.matched {
+      border-color: #22c55e;
+      box-shadow: 0 0 42px rgba(34, 197, 94, 0.85);
+    }
+    #fullFaceTitle {
+      font-family: 'Dancing Script', cursive;
+      font-size: 40px;
+      color: #38bdf8;
+      margin-bottom: 6px;
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.6);
+    }
+
     #videoBox {
       display: none; margin-bottom: 14px; background: rgba(5, 10, 24, 0.88);
       padding: 8px; border-radius: 18px; border: 1px solid rgba(56, 189, 248, 0.3);
@@ -146,6 +179,9 @@
   </style>
 </head>
 <body>
+
+  <!-- Hidden Shared Video Element for Camera -->
+  <video id="faceVideo" autoplay muted playsinline></video>
 
   <!-- 1. PIN Login Screen -->
   <div class="card" id="pinScreen">
@@ -209,12 +245,11 @@
       <button class="mini-pill info" onclick="openFaceUnlock()">Face Unlock</button>
     </div>
 
-    <!-- Biometric Face Scanner -->
+    <!-- Biometric Face Scanner (In-Card) -->
     <div id="faceBox">
       <p id="faceStatus">Camera permission allow karein...</p>
       <div class="scanner-ring" id="scannerRing">
         <canvas id="faceCanvas" width="320" height="320"></canvas>
-        <video id="faceVideo" autoplay muted playsinline></video>
       </div>
       <div style="display:flex; gap:6px; justify-content:center;">
         <button class="mini-pill info" id="saveFaceBtn" onclick="registerFace()" style="display:none;">Register Face</button>
@@ -260,6 +295,16 @@
     <div class="watermark">Developed by <span class="dev-name">Divyansh Pal</span> ♡</div>
   </div>
 
+  <!-- Full-Screen Face Verification Mode (From Notification ?mode=face) -->
+  <div id="fullFaceOverlay">
+    <div id="fullFaceTitle">Face Unlock</div>
+    <p id="fullFaceStatus" style="color:#cbd5e1; font-size:14px;">Camera start ho raha hai...</p>
+    <div class="scanner-ring" id="fullScannerRing">
+      <canvas id="fullFaceCanvas" width="320" height="320" style="width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block;"></canvas>
+    </div>
+    <button class="mini-pill danger" style="flex:none; padding:10px 26px; margin-top:14px;" onclick="exitFullFaceMode()">Cancel / PIN Use Karein</button>
+  </div>
+
   <script>
     const BOT_TOKEN = "8752444575:AAGVRR_RAC9zURnUKFKkasBW5OOpHCfI5TE";
     const CHANNEL_ID = "-1005833246118";
@@ -275,6 +320,7 @@
     let activeStreamBaseUrl = "", clickMode = "click";
     let faceStream = null, faceInterval = null, modelsLoaded = false;
     let lastKnownLockState = "", drawRafId = null;
+    let isScanning = false, fullFaceScanning = false;
 
     function toggleDrawer(id) {
       const el = document.getElementById(id);
@@ -329,16 +375,15 @@
     }
     setInterval(pollLaptopLockStatus, 2500);
 
-    function startCanvasDraw(video) {
-      const canvas = document.getElementById("faceCanvas");
+    function startCanvasDraw(video, canvasId) {
+      const canvas = document.getElementById(canvasId);
       const ctx = canvas.getContext("2d");
       function render() {
         if (!faceStream) return;
         if (video.readyState >= 2) {
           const vw = video.videoWidth, vh = video.videoHeight;
           const size = Math.min(vw, vh);
-          const sx = (vw - size) / 2, sy = (vh - size) / 2;
-          ctx.drawImage(video, sx, sy, size, size, 0, 0, canvas.width, canvas.height);
+          ctx.drawImage(video, (vw - size) / 2, (vh - size) / 2, size, size, 0, 0, canvas.width, canvas.height);
         }
         drawRafId = requestAnimationFrame(render);
       }
@@ -370,7 +415,7 @@
         });
         video.srcObject = faceStream;
         await video.play();
-        startCanvasDraw(video);
+        startCanvasDraw(video, "faceCanvas");
 
         status.innerText = "Face scanner ready ho raha hai...";
         if (!modelsLoaded) {
@@ -393,7 +438,7 @@
         }
       } catch (e) {
         status.style.color = "#f43f5e";
-        status.innerText = "Camera Blocked: " + (e.name || e.message) + " (Chrome Settings > Camera Allow karein)";
+        status.innerText = "Camera Blocked: Settings > Camera Allow karein";
       }
     }
 
@@ -401,7 +446,8 @@
       const status = document.getElementById("faceStatus");
       const video = document.getElementById("faceVideo");
       status.innerText = "Face scan ho raha hai...";
-      const det = await faceapi.detectSingleFace(video, new faceapi.TinyFaceDetectorOptions())
+      const fastOptions = new faceapi.TinyFaceDetectorOptions({ inputSize: 160, scoreThreshold: 0.5 });
+      const det = await faceapi.detectSingleFace(video, fastOptions)
         .withFaceLandmarks().withFaceDescriptor();
       if (!det) {
         status.innerText = "Face clear nahi dikha — seedha dekhein aur dubara dabayein";
@@ -419,19 +465,26 @@
       const status = document.getElementById("faceStatus");
       const ring = document.getElementById("scannerRing");
       clearInterval(faceInterval);
+
+      const fastOptions = new faceapi.TinyFaceDetectorOptions({ inputSize: 160, scoreThreshold: 0.5 });
+
       faceInterval = setInterval(async () => {
-        if (!faceStream || video.readyState < 2) return;
-        const det = await faceapi.detectSingleFace(video, new faceapi.TinyFaceDetectorOptions())
-          .withFaceLandmarks().withFaceDescriptor();
-        if (det && faceapi.euclideanDistance(det.descriptor, savedDesc) < 0.48) {
-          clearInterval(faceInterval);
-          ring.classList.add("matched");
-          status.style.color = "#22c55e";
-          status.innerText = "Face Match! Laptop Unlock ho raha hai...";
-          await sendCommand("UNLOCK");
-          setTimeout(closeFaceUnlock, 1200);
-        }
-      }, 500);
+        if (!faceStream || video.readyState < 2 || isScanning) return;
+        isScanning = true;
+        try {
+          const det = await faceapi.detectSingleFace(video, fastOptions)
+            .withFaceLandmarks().withFaceDescriptor();
+          if (det && faceapi.euclideanDistance(det.descriptor, savedDesc) < 0.48) {
+            clearInterval(faceInterval);
+            ring.classList.add("matched");
+            status.style.color = "#22c55e";
+            status.innerText = "Face Match! Laptop Unlock ho raha hai...";
+            await sendCommand("UNLOCK");
+            setTimeout(closeFaceUnlock, 1000);
+          }
+        } catch (e) {}
+        isScanning = false;
+      }, 1200);
     }
 
     function resetFace() {
@@ -444,12 +497,90 @@
 
     function closeFaceUnlock() {
       clearInterval(faceInterval);
+      isScanning = false;
+      fullFaceScanning = false;
       if (drawRafId) { cancelAnimationFrame(drawRafId); drawRafId = null; }
       if (faceStream) {
         faceStream.getTracks().forEach(t => t.stop());
         faceStream = null;
       }
       document.getElementById("faceBox").style.display = "none";
+    }
+
+    // --- FULL-SCREEN FACE MODE (NOTIFICATION TAP ?mode=face) ---
+    async function startFullFaceMode() {
+      const overlay = document.getElementById("fullFaceOverlay");
+      const status = document.getElementById("fullFaceStatus");
+      const ring = document.getElementById("fullScannerRing");
+      const video = document.getElementById("faceVideo");
+
+      overlay.classList.add("active");
+      ring.classList.remove("matched");
+      status.style.color = "#38bdf8";
+      status.innerText = "Camera start ho raha hai...";
+
+      const saved = localStorage.getItem("my_face_descriptor");
+      if (!saved) {
+        status.style.color = "#f43f5e";
+        status.innerText = "Pehle app mein ek baar Register Face karein!";
+        return;
+      }
+
+      try {
+        faceStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user" },
+          audio: false
+        });
+        video.srcObject = faceStream;
+        await video.play();
+        startCanvasDraw(video, "fullFaceCanvas");
+
+        status.innerText = "Scanner ready ho raha hai...";
+        if (!modelsLoaded) {
+          await Promise.all([
+            faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
+            faceapi.nets.faceLandmark68Net.loadFromUri(MODEL_URL),
+            faceapi.nets.faceRecognitionNet.loadFromUri(MODEL_URL)
+          ]);
+          modelsLoaded = true;
+        }
+
+        status.innerText = "Apna face circle mein layein...";
+        const savedDesc = new Float32Array(JSON.parse(saved));
+        const fastOptions = new faceapi.TinyFaceDetectorOptions({ inputSize: 160, scoreThreshold: 0.5 });
+
+        clearInterval(faceInterval);
+        faceInterval = setInterval(async () => {
+          if (!faceStream || video.readyState < 2 || fullFaceScanning) return;
+          fullFaceScanning = true;
+          try {
+            const det = await faceapi.detectSingleFace(video, fastOptions)
+              .withFaceLandmarks()
+              .withFaceDescriptor();
+            if (det && faceapi.euclideanDistance(det.descriptor, savedDesc) < 0.48) {
+              clearInterval(faceInterval);
+              ring.classList.add("matched");
+              status.style.color = "#22c55e";
+              status.innerText = "Face Match! Laptop Unlock ho raha hai...";
+              await sendCommand("UNLOCK");
+              setTimeout(() => {
+                exitFullFaceMode();
+                showScreen("remoteScreen");
+                pollLaptopLockStatus();
+              }, 900);
+            }
+          } catch (e) {}
+          fullFaceScanning = false;
+        }, 1200);
+      } catch (e) {
+        status.style.color = "#f43f5e";
+        status.innerText = "Camera Blocked: Settings > Camera Allow karein";
+      }
+    }
+
+    function exitFullFaceMode() {
+      document.getElementById("fullFaceOverlay").classList.remove("active");
+      closeFaceUnlock();
     }
 
     async function sendEmailOTP() {
@@ -571,6 +702,14 @@
         else { screen.orientation?.unlock?.(); if (document.fullscreenElement) await document.exitFullscreen?.(); }
       } catch (e) {}
     }
+
+    // Notification se (?mode=face) aane par seedha Full-Screen Face Unlock kholein
+    window.addEventListener("load", () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("mode") === "face") {
+        startFullFaceMode();
+      }
+    });
 
     if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); }
   </script>
