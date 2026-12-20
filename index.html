@@ -105,12 +105,22 @@
       animation: smoothFadeIn 0.3s ease;
     }
 
+    /* Circular Biometric Face Scanner (No Video Player Play Icon) */
     #faceBox {
       display: none; margin-bottom: 14px; background: rgba(5, 10, 24, 0.92);
-      padding: 12px; border-radius: 18px; border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 16px; border-radius: 22px; border: 1px solid rgba(56, 189, 248, 0.45);
+      text-align: center;
     }
-    #faceVideo { width: 100%; border-radius: 12px; transform: scaleX(-1); background: #000; margin-bottom: 8px; }
-    #faceStatus { font-size: 12px; color: #38bdf8; margin-bottom: 8px; min-height: 16px; }
+    .scanner-ring {
+      width: 170px; height: 170px; margin: 10px auto 12px; border-radius: 50%;
+      border: 3px solid #38bdf8; overflow: hidden; position: relative;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
+      background: #020617;
+    }
+    .scanner-ring.matched { border-color: #22c55e; box-shadow: 0 0 26px rgba(34, 197, 94, 0.7); }
+    #faceCanvas { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
+    #faceVideo { display: none; }
+    #faceStatus { font-size: 12.5px; color: #38bdf8; margin-bottom: 6px; min-height: 18px; }
 
     #videoBox {
       display: none; margin-bottom: 14px; background: rgba(5, 10, 24, 0.88);
@@ -199,13 +209,16 @@
       <button class="mini-pill info" onclick="openFaceUnlock()">Face Unlock</button>
     </div>
 
-    <!-- Face Unlock Camera Box -->
+    <!-- Biometric Face Scanner -->
     <div id="faceBox">
-      <p id="faceStatus">Camera ready ho raha hai...</p>
-      <video id="faceVideo" autoplay muted playsinline></video>
-      <div style="display:flex; gap:6px;">
-        <button class="mini-pill info" id="saveFaceBtn" onclick="registerFace()" style="display:none;">Save Face</button>
-        <button class="mini-pill" onclick="resetFace()">Reset Face</button>
+      <p id="faceStatus">Camera permission allow karein...</p>
+      <div class="scanner-ring" id="scannerRing">
+        <canvas id="faceCanvas" width="320" height="320"></canvas>
+        <video id="faceVideo" autoplay muted playsinline></video>
+      </div>
+      <div style="display:flex; gap:6px; justify-content:center;">
+        <button class="mini-pill info" id="saveFaceBtn" onclick="registerFace()" style="display:none;">Register Face</button>
+        <button class="mini-pill" onclick="resetFace()">Reset</button>
         <button class="mini-pill danger" onclick="closeFaceUnlock()">Close</button>
       </div>
     </div>
@@ -261,7 +274,7 @@
     let generatedOTP = null, isWatching = false, isFullScreen = false;
     let activeStreamBaseUrl = "", clickMode = "click";
     let faceStream = null, faceInterval = null, modelsLoaded = false;
-    let lastKnownLockState = "";
+    let lastKnownLockState = "", drawRafId = null;
 
     function toggleDrawer(id) {
       const el = document.getElementById(id);
@@ -316,15 +329,50 @@
     }
     setInterval(pollLaptopLockStatus, 2500);
 
+    function startCanvasDraw(video) {
+      const canvas = document.getElementById("faceCanvas");
+      const ctx = canvas.getContext("2d");
+      function render() {
+        if (!faceStream) return;
+        if (video.readyState >= 2) {
+          const vw = video.videoWidth, vh = video.videoHeight;
+          const size = Math.min(vw, vh);
+          const sx = (vw - size) / 2, sy = (vh - size) / 2;
+          ctx.drawImage(video, sx, sy, size, size, 0, 0, canvas.width, canvas.height);
+        }
+        drawRafId = requestAnimationFrame(render);
+      }
+      render();
+    }
+
     async function openFaceUnlock() {
       const box = document.getElementById("faceBox");
       const status = document.getElementById("faceStatus");
       const video = document.getElementById("faceVideo");
+      const ring = document.getElementById("scannerRing");
       const saveBtn = document.getElementById("saveFaceBtn");
+
       box.style.display = "block";
-      status.innerText = "Face models load ho rahe hain...";
+      ring.classList.remove("matched");
+      status.style.color = "#38bdf8";
+      status.innerText = "Camera start ho raha hai...";
 
       try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          status.style.color = "#f43f5e";
+          status.innerText = "Chrome browser mein kholein (HTTPS zaroori hai)";
+          return;
+        }
+
+        faceStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user" },
+          audio: false
+        });
+        video.srcObject = faceStream;
+        await video.play();
+        startCanvasDraw(video);
+
+        status.innerText = "Face scanner ready ho raha hai...";
         if (!modelsLoaded) {
           await Promise.all([
             faceapi.nets.tinyFaceDetector.loadFromUri(MODEL_URL),
@@ -333,61 +381,70 @@
           ]);
           modelsLoaded = true;
         }
-        faceStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
-        video.srcObject = faceStream;
 
         const saved = localStorage.getItem("my_face_descriptor");
         if (!saved) {
-          status.innerText = "Pehli baar hai: Face camera mein rakh kar Save Face dabayein.";
+          status.innerText = "Pehli baar: Apna face circle mein rakh kar Register dabayein";
           saveBtn.style.display = "inline-block";
         } else {
           saveBtn.style.display = "none";
-          status.innerText = "Face scan ho raha hai...";
+          status.innerText = "Apna face circle mein layein (Auto-Verify)";
           startFaceMatch(new Float32Array(JSON.parse(saved)));
         }
       } catch (e) {
-        status.innerText = "Camera permission Allow karein!";
+        status.style.color = "#f43f5e";
+        status.innerText = "Camera Blocked: " + (e.name || e.message) + " (Chrome Settings > Camera Allow karein)";
       }
     }
 
     async function registerFace() {
       const status = document.getElementById("faceStatus");
       const video = document.getElementById("faceVideo");
-      status.innerText = "Face save ho raha hai...";
+      status.innerText = "Face scan ho raha hai...";
       const det = await faceapi.detectSingleFace(video, new faceapi.TinyFaceDetectorOptions())
         .withFaceLandmarks().withFaceDescriptor();
-      if (!det) { status.innerText = "Face saaf nahi dikha, dubara try karein."; return; }
+      if (!det) {
+        status.innerText = "Face clear nahi dikha — seedha dekhein aur dubara dabayein";
+        return;
+      }
       localStorage.setItem("my_face_descriptor", JSON.stringify(Array.from(det.descriptor)));
       document.getElementById("saveFaceBtn").style.display = "none";
-      status.innerText = "Face save ho gaya! Ab scan ho raha hai...";
+      status.style.color = "#22c55e";
+      status.innerText = "Face save ho gaya! Auto-Verify active hai.";
       startFaceMatch(det.descriptor);
     }
 
     function startFaceMatch(savedDesc) {
       const video = document.getElementById("faceVideo");
       const status = document.getElementById("faceStatus");
+      const ring = document.getElementById("scannerRing");
       clearInterval(faceInterval);
       faceInterval = setInterval(async () => {
+        if (!faceStream || video.readyState < 2) return;
         const det = await faceapi.detectSingleFace(video, new faceapi.TinyFaceDetectorOptions())
           .withFaceLandmarks().withFaceDescriptor();
         if (det && faceapi.euclideanDistance(det.descriptor, savedDesc) < 0.48) {
-          status.innerText = "Face Match! Laptop Unlock ho raha hai...";
+          clearInterval(faceInterval);
+          ring.classList.add("matched");
           status.style.color = "#22c55e";
+          status.innerText = "Face Match! Laptop Unlock ho raha hai...";
           await sendCommand("UNLOCK");
-          setTimeout(closeFaceUnlock, 1500);
+          setTimeout(closeFaceUnlock, 1200);
         }
-      }, 650);
+      }, 500);
     }
 
     function resetFace() {
       localStorage.removeItem("my_face_descriptor");
       clearInterval(faceInterval);
+      document.getElementById("scannerRing").classList.remove("matched");
       document.getElementById("saveFaceBtn").style.display = "inline-block";
-      document.getElementById("faceStatus").innerText = "Purana face hata diya. Naya face Save karein.";
+      document.getElementById("faceStatus").innerText = "Naya face Register karein";
     }
 
     function closeFaceUnlock() {
       clearInterval(faceInterval);
+      if (drawRafId) { cancelAnimationFrame(drawRafId); drawRafId = null; }
       if (faceStream) {
         faceStream.getTracks().forEach(t => t.stop());
         faceStream = null;
